@@ -31,8 +31,26 @@ const AGE = 539;
 // The small "when it lived" strip. Left is 539 million years ago, right is today.
 function strip(c) {
   const ps = spans(c), names = ps.length > 2 ? `${ps[0].name} to ${ps[ps.length - 1].name}` : ps.map(p => p.name).join(' and ');
-  return `<div class="when"><p><b>${names}</b>, ${ago(c.from, c.to)}</p><div class="strip">${PERIODS.map(p => `<i class="${ps.includes(p) ? 'in' : ''}" style="flex:${p.from - p.to} 0 0;background:${p.color}"></i>`).join('')}<u style="left:min(${(AGE - c.from) / AGE * 100}%, 100% - 5px);width:${(c.from - c.to) / AGE * 100}%"></u></div><div class="ends"><span>539 million years ago</span><span>Today</span></div></div>`;
+  return `<div class="when"><p><b>${names}</b>, ${ago(c.from, c.to)}</p><button class="time" aria-label="Timeline. Tap to see the name of each period."><span class="strip">${PERIODS.map(p => `<i class="${ps.includes(p) ? 'in' : ''}" style="flex:${p.from - p.to} 0 0;background:${p.color}"></i>`).join('')}<u style="left:min(${(AGE - c.from) / AGE * 100}%, 100% - 5px);width:${(c.from - c.to) / AGE * 100}%"></u></span></button><div class="ends"><span>539 million years ago</span><span>Today</span></div></div>`;
 }
+
+// Tap the strip to see which period you touched. The arrows reach the ones too thin for a finger.
+function closeEra() { const e = document.querySelector('.era'); if (!e) return; $$(e.parentNode, '.strip .sel').forEach(x => x.classList.remove('sel')); e.remove(); }
+function openEra(when, n) {
+  const still = when.querySelector('.era') ? ' still' : ''; closeEra(); const p = PERIODS[n], mid = (AGE - (p.from + p.to) / 2) / AGE * 100, last = PERIODS.length - 1;
+  when.querySelectorAll('.strip i')[n].classList.add('sel');
+  when.querySelector('.time').insertAdjacentHTML('beforebegin', `<div class="era${still}" style="--e:${p.color};--x:${mid}%;bottom:calc(100% - ${when.querySelector('.time').offsetTop + 9}px)"><button data-n="${n - 1}" aria-label="Earlier period"${n ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><div role="status"><b>${p.name}</b><span>${p.to ? ago(p.from, p.to) : `${p.from} million years ago to today`}</span><small>${p.note}</small></div><button data-n="${n + 1}" aria-label="Later period"${n < last ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button></div>`);
+  haptic('light');
+}
+document.addEventListener('click', e => {
+  const time = e.target.closest('.time'), era = e.target.closest('.era');
+  if (era) { const b = e.target.closest('button'); if (b && !b.disabled) openEra(era.parentNode, +b.dataset.n); return; }
+  if (!time) return closeEra();
+  const r = time.getBoundingClientRect(), x = e.clientX - r.left, when = time.parentNode, open = when.querySelector('.strip .sel'), all = [...when.querySelectorAll('.strip i')];
+  // Keyboard presses have no position, so start at the animal's own period. The last few pixels always mean today's period.
+  const n = !e.detail ? all.findIndex(i => i.classList.contains('in')) : x > r.width - 7 ? all.length - 1 : Math.max(0, PERIODS.findIndex(p => AGE - x / r.width * AGE > p.to));
+  if (open === all[n]) closeEra(); else openEra(when, n);
+});
 
 // Feed ----------------------------------------------------------------------------------------
 const BONE = '<path d="M7.200 14.500a2.700 2.700 0 1 0-3 3.900 2.700 2.700 0 1 0 4.300 1.900l7.300-7.300a2.700 2.700 0 1 0 3.900-3 2.700 2.700 0 1 0-4.400-1.800Z"/>';
@@ -100,7 +118,7 @@ function addCards(n) { for (let i = 0; i < n; i++) { cards.push(nextCard()); con
 function settle() {
   const f = $('feed'), n = Math.round(f.scrollTop / Math.max(1, f.clientHeight)); if (cards.length - n < 6) addCards(8);
   [...f.children].forEach((el, i) => { if (Math.abs(i - n) <= 2) fill(el); else if (el.dataset.full) { el.innerHTML = ''; delete el.dataset.full; } el.classList.toggle('on', i === n); });
-  if (n !== current || !cards[n].counted) { current = n; count(cards[n]); }
+  if (n !== current || !cards[n].counted) { if (n !== current) closeEra(); current = n; count(cards[n]); }
 }
 function count(d) { if (d.counted || $('feed').hidden) return; d.counted = 1; if (d.type !== 'animal') return; const isNew = !state.met[d.c.id]; state.met[d.c.id] = (state.met[d.c.id] || 0) + 1; const k = key(d.c, d.i); state.seen[k] = (state.seen[k] || 0) + 1; save(); const met = CREATURES.filter(c => state.met[c.id]).length; if (isNew && (met === 1 || met % 10 === 0)) toast(met === 1 ? 'First animal in your collection' : `You’ve now met ${met} animals`); }
 function resetFeed() { cards = []; current = 0; $('feed').innerHTML = ''; $('feed').scrollTop = 0; addCards(8); settle(); }
@@ -110,7 +128,7 @@ addEventListener('resize', () => { $('feed').scrollTop = current * $('feed').cli
 // Double tap to save, like you'd expect
 let lastTap = 0;
 $('feed').addEventListener('click', e => {
-  const el = e.target.closest('.card'), now = Date.now(); if (!el || e.target.closest('button')) return;
+  const el = e.target.closest('.card'), now = Date.now(); if (!el || e.target.closest('button, .era')) return;
   const d = cards[+el.dataset.n];
   if (now - lastTap < 320 && d.type === 'animal') { toggleSave(el, d, true); const r = el.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', `<svg class="pop" viewBox="0 0 24 24" style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px">${BONE}</svg>`); const p = el.lastChild; setTimeout(() => p.remove(), 800); lastTap = 0; } else lastTap = now;
 });

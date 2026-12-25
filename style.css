@@ -39,6 +39,19 @@ p { margin: 0; }
 .strip i { height: 100%; opacity: .38; }
 .strip i.in { opacity: 1; }
 .strip u { position: absolute; top: 0; bottom: 0; background: #fff; min-width: 4px; border-radius: 2px; box-shadow: 0 0 0 2px var(--ink); }
+.time { display: block; width: 100%; padding: 17px 0; margin: -17px 0; position: relative; }
+.when { position: relative; }
+.when .strip i.sel { opacity: 1; box-shadow: inset 0 0 0 2px #fff; }
+.era { position: absolute; left: 0; right: 0; z-index: 2; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; background: var(--e); color: var(--ink); border-radius: 16px; padding: 10px 2px; text-align: center; box-shadow: 0 0 0 3px var(--ink); animation: era .18s ease-out; }
+.era::after { content: ""; position: absolute; top: 100%; left: clamp(12px, var(--x), 100% - 12px); margin: -1px 0 0 -8px; border: 8px solid transparent; border-top-color: var(--e); border-bottom: 0; }
+.when .era b { display: block; font: 800 27px/1.05 var(--display); font-stretch: condensed; }
+.era span { display: block; font-size: 14px; font-weight: 700; margin-top: 2px; }
+.era small { display: block; font-size: 15px; line-height: 1.3; font-weight: 500; margin-top: 5px; text-wrap: balance; }
+.era button { height: 100%; min-height: 60px; display: grid; place-items: center; }
+.era button:disabled { opacity: .2; }
+.era svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.era.still { animation: none; }
+@keyframes era { from { transform: translateY(8px); opacity: 0; } }
 .ends { display: flex; justify-content: space-between; font-size: 13px; color: #ffffff9c; margin-top: 4px; }
 .rail { position: absolute; right: 8px; top: 57.5%; display: grid; gap: 10px; }
 .rail button { width: 62px; min-height: 58px; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 13px; font-weight: 600; }
