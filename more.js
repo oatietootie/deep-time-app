@@ -7,7 +7,7 @@ const GAPS = [1, 3, 7, 16, 35, 90];
 const dayNo = (d = new Date()) => Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5);
 const factAt = k => { const [id, i] = k.split(':'), c = byId[id] || ageById[id]; return c && c.facts[i] ? { k, c, f: c.facts[i], age: !byId[id] } : null; };
 // Good facts, but they'd fit lots of animals or times, so they'd make unfair questions.
-const VAGUE = new Set('ankylosaurus:2,7 parasaurolophus:7 therizinosaurus:7 pachycephalosaurus:7 mosasaurus:6 elasmosaurus:3,6,7 coelophysis:3,5,6 guiyu:2,5,7 sacabambaspis:7 entelognathus:5 suchomimus:3 acrocanthosaurus:3,4,5 giganotosaurus:4,5,7 edmontosaurus:5 yutyrannus:5,6 utahraptor:7 allosaurus:2 australopithecus:5 argentavis:7 thylacosmilus:7 deinosuchus:6 hatzegopteryx:2 shonisaurus:6,7 eurypterus:7 jaekelopterus:4,5,6,7 dunkleosteus:7 opabinia:4,5,7 hallucigenia:7 tullimonstrum:7 meganeura:3,7 arthropleura:3,7 pseudopulex:5 dimetrodon:1,7 inostrancevia:5,7 tanystropheus:5,7 titanoboa:3 paraceratherium:3,4,7 megatherium:7 glyptodon:3,6 p-ordovician:4,10 p-silurian:9 p-devonian:11 p-triassic:8 p-jurassic:11 p-cretaceous:11'.split(' ').flatMap(s => { const [id, l] = s.split(':'); return l.split(',').map(i => `${id}:${i}`); }));
+const VAGUE = new Set('spinosaurus:8 yutyrannus:8 ankylosaurus:2,7 parasaurolophus:7 therizinosaurus:7 pachycephalosaurus:7 mosasaurus:6,8 elasmosaurus:3,6,7,8 coelophysis:3,5,6 guiyu:2,5,7,8 sacabambaspis:7 entelognathus:5 suchomimus:3,8 acrocanthosaurus:3,4,5 giganotosaurus:4,5,7 edmontosaurus:5 yutyrannus:5,6 utahraptor:7 allosaurus:2 australopithecus:5 argentavis:7,8 thylacosmilus:7,8 deinosuchus:6,8 hatzegopteryx:2 shonisaurus:6,7,8 eurypterus:7,8 jaekelopterus:4,5,6,7,8 dunkleosteus:7,8 opabinia:4,5,7,8 hallucigenia:7 tullimonstrum:7 meganeura:3,7,8 arthropleura:3,7 pseudopulex:5 dimetrodon:1,7 inostrancevia:5,7 tanystropheus:5,7 titanoboa:3,8 paraceratherium:3,4,7 megatherium:7 glyptodon:3,6 p-ordovician:4,10 p-silurian:9 p-devonian:11 p-triassic:8 p-jurassic:11 p-cretaceous:11'.split(' ').flatMap(s => { const [id, l] = s.split(':'); return l.split(',').map(i => `${id}:${i}`); }));
 const fair = k => factAt(k) && !VAGUE.has(k);
 const learn = k => { if (!state.review[k] && fair(k)) state.review[k] = [0, dayNo() + 1]; };
 const dueFacts = () => { const now = dayNo(); return Object.entries(state.review).filter(([k, r]) => r[1] <= now && fair(k)).sort((a, b) => a[1][1] - b[1][1]).map(([k]) => k); };
@@ -42,18 +42,18 @@ const REVISE = { id: 'revise', name: 'Revision', c: '#b3e1b6', art: 'archaeopter
 
 // Levels and progress --------------------------------------------------------------------------
 // goal: the score that moves you up a level. floor: two rounds in a row worse than this move you down.
-const AIM = { react: [320, 480], bugs: [25, 12], sums: [18, 8], pairs: [14, 24], trail: [8, 3], digits: [7, 4], eggs: [8, 4], order: [8, 4], back: [85, 55], count: [32, 70], clash: [30, 14], odd: [16, 7], five: [350, 1200], first: [8, 1], shadow: [9, 4], words: [50, 130], who: [9, 4] };
+const AIM = { react: [320, 480], bugs: [25, 12], sums: [18, 8], pairs: [14, 24], trail: [8, 3], digits: [7, 4], eggs: [8, 4], order: [8, 4], back: [85, 55], count: [32, 70], clash: [30, 14], odd: [16, 7], five: [350, 1200], first: [8, 1], shadow: [9, 4], words: [50, 130], who: [9, 4], sudoku: [10, 25], chess: [4, 1] };
 const TOP = 10;
-const TWIST = { react: 'Blue flashes try to trick you. Only tap for yellow.', bugs: 'They’re quicker, and more of them are red.', sums: 'The numbers start bigger.', pairs: L => L > 3 ? 'More tiles, and they flip back sooner.' : 'Tiles flip back sooner.', trail: 'The herd moves faster.', digits: 'You get less time to look.', eggs: 'The nests light up for less time.', order: 'The numbers hide themselves after a few seconds.', back: 'It moves faster, with more animals.', count: L => L > 4 ? 'The numbers are tilted and coloured to distract you.' : 'The colours are there to distract you.', clash: L => L > 4 ? 'Six colours, and the buttons move around.' : 'The buttons move around.', odd: 'The shades start closer together.', five: 'Uneven beats try to throw you off.', first: 'The animals lived closer together in time.', shadow: L => L > 4 ? 'Six names, and the shadow is tipped over.' : 'Six names to choose from.', words: L => L > 6 ? 'Longer words, and no clues.' : 'Longer words.', who: 'You only see a close-up.' };
+const TWIST = { react: 'Blue flashes try to trick you. Only tap for yellow.', bugs: 'They’re quicker, and more of them are red.', sums: 'The numbers start bigger.', pairs: L => L > 3 ? 'More tiles, and they flip back sooner.' : 'Tiles flip back sooner.', trail: 'The herd moves faster.', digits: 'You get less time to look.', eggs: 'The nests light up for less time.', order: 'The numbers hide themselves after a few seconds.', back: 'It moves faster, with more animals.', count: L => L > 4 ? 'The numbers are tilted and coloured to distract you.' : 'The colours are there to distract you.', clash: L => L > 4 ? 'Six colours, and the buttons move around.' : 'The buttons move around.', odd: 'The shades start closer together.', five: 'Uneven beats try to throw you off.', first: 'The animals lived closer together in time.', shadow: L => L > 4 ? 'Six names, and the shadow is tipped over.' : 'Six names to choose from.', words: L => L > 6 ? 'Longer words, and no clues.' : 'Longer words.', who: 'You only see a close-up.', sudoku: L => L > 6 ? 'Fewer numbers, and you’ll need to rule things out in pairs.' : 'Fewer numbers to start from.', chess: 'The moves are harder to spot.' };
 const twist = (id, L) => L < 2 || !TWIST[id] ? '' : typeof TWIST[id] === 'function' ? TWIST[id](L) : TWIST[id];
 const levelOf = id => state.level[id] || 1;
-const goalOf = (id, L) => id === 'pairs' ? pairsIn(L) + Math.round(pairsIn(L) * .75) : AIM[id][0];
+const goalOf = (id, L) => id === 'pairs' ? pairsIn(L) + Math.round(pairsIn(L) * .75) : id === 'sudoku' ? MINUTES[L - 1] : AIM[id][0];
 const pairsIn = L => L < 4 ? 8 : L < 7 ? 10 : 12;
 // The best score is kept for each level, because the same score means more on a harder one.
 const bestOf = (id, L = levelOf(id)) => L === 1 ? state.best[id] : state.bestAt[`${id}:${L}`];
 const setBest = (id, L, v) => { if (L === 1) state.best[id] = v; else state.bestAt[`${id}:${L}`] = v; };
 // 0 means just starting level 1, 1 means finished level 1, and so on.
-const rating = (id, L, score) => { const goal = goalOf(id, L), floor = id === 'pairs' ? pairsIn(L) * 3 : AIM[id][1]; return L - 1 + Math.max(0, Math.min(1, (score - floor) / (goal - floor))); };
+const rating = (id, L, score) => { const goal = goalOf(id, L), floor = id === 'pairs' ? pairsIn(L) * 3 : id === 'sudoku' ? goal * 2.5 : AIM[id][1]; return L - 1 + Math.max(0, Math.min(1, (score - floor) / (goal - floor))); };
 // Moves the level after a round and says what happened.
 function levelAfter(g, L, score) {
   if (!AIM[g.id]) return '';
@@ -62,7 +62,7 @@ function levelAfter(g, L, score) {
   if (p > 0 || L === 1) { low[g.id] = 0; } else if ((low[g.id] = (low[g.id] || 0) + 1) > 1) { low[g.id] = 0; state.level[g.id] = L - 1; return `Back to level ${L - 1} to build up again.`; }
   return `${goalWords(g, L)} to ${L === TOP ? 'beat the top level' : `reach level ${L + 1}`}.`;
 }
-const goalWords = (g, L) => { const n = goalOf(g.id, L); return g.better === 'low' ? `Score ${n} ${g.unit} or less` : `Score ${n}${g.unit === '%' ? '%' : ''} or more`; };
+const goalWords = (g, L) => { const n = goalOf(g.id, L); if (g.id === 'sudoku') return `Finish in ${n} minutes or less`; if (g.id === 'chess') return `Solve ${n} or more`; return g.better === 'low' ? `Score ${n} ${g.unit} or less` : `Score ${n}${g.unit === '%' ? '%' : ''} or more`; };
 // Rounds played before levels existed still count, as level 1.
 function startLog() { if (state.log.length || state.logOn) return; state.logOn = 1; const olds = GAMES.filter(g => AIM[g.id]).map(g => (state.hist[g.id] || []).map(v => [0, g.id, 1, v])); for (let i = 0; i < 5; i++) olds.forEach(o => { if (o[i]) state.log.push(o[i]); }); }
 // Levels climbed in one skill, round by round. A game you've only just tried adds nothing, so new games never drag the line down.
@@ -91,15 +91,15 @@ function climbTouch(root) {
 // Swipe between an animal's pictures. Pinch, or double-tap, to look closer.
 const credit = p => `${p.note ? `${p.note}. ` : ''}${p.photo ? 'Photo' : 'Art'} by ${p.by}. <a href="${p.page}" target="_blank" rel="noopener">Source</a>, ${p.licurl ? `<a href="${p.licurl}" target="_blank" rel="noopener">${p.lic}</a>` : p.lic}`;
 function openArt(id, k) {
-  const box = document.getElementById('viewer'), list = PALEO[id], c = byId[id];
+  const box = document.getElementById('viewer'), list = PALEO[id], c = byId[id] || ageById[id];
   box.innerHTML = `<header><b>${c.name}</b><span></span>${sheetX}</header><div class="reel">${list.map(p => `<figure><img src="paleo/${p.f}" alt="${p.note || 'Artist’s picture'}: ${c.name}" draggable="false"><p>${credit(p)}</p></figure>`).join('')}</div>`; box.hidden = false;
   const reel = box.querySelector('.reel'), where = box.querySelector('span'), figs = $$(reel, 'figure'); let at = k, z = { s: 1, x: 0, y: 0 }, from = null, lastTap = 0;
   const img = () => figs[at].querySelector('img');
-  const paint = (soft) => { const i = img(), w = i.offsetWidth, h = i.offsetHeight, fw = figs[at].clientWidth, fh = figs[at].clientHeight, mx = Math.max(0, (w * z.s - fw) / 2), my = Math.max(0, (h * z.s - fh) / 2); z.x = Math.max(-mx, Math.min(mx, z.x)); z.y = Math.max(-my, Math.min(my, z.y)); i.style.transition = soft ? 'transform .22s ease-out' : ''; i.style.transform = z.s === 1 ? '' : `translate(${z.x}px,${z.y}px) scale(${z.s})`; reel.classList.toggle('zoomed', z.s > 1); };
+  const paint = (soft) => { const i = img(); if (!i) return; const w = i.offsetWidth, h = i.offsetHeight, fw = figs[at].clientWidth, fh = figs[at].clientHeight, mx = Math.max(0, (w * z.s - fw) / 2), my = Math.max(0, (h * z.s - fh) / 2); z.x = Math.max(-mx, Math.min(mx, z.x)); z.y = Math.max(-my, Math.min(my, z.y)); i.style.transition = soft ? 'transform .22s ease-out' : ''; i.style.transform = z.s === 1 ? '' : `translate(${z.x}px,${z.y}px) scale(${z.s})`; reel.classList.toggle('zoomed', z.s > 1); };
   const reset = soft => { z = { s: 1, x: 0, y: 0 }; paint(soft); };
   const label = () => { where.textContent = list.length > 1 ? `${at + 1} of ${list.length}` : ''; };
   // Keeps the spot under your fingers in place while the picture grows.
-  const zoomTo = (s, px, py, base) => { const r = figs[at].getBoundingClientRect(), i = img(), cx = r.left + i.offsetLeft + i.offsetWidth / 2, cy = r.top + i.offsetTop + i.offsetHeight / 2, b = base || z, k2 = s / b.s; z = { s, x: px - cx - (px - cx - b.x) * k2, y: py - cy - (py - cy - b.y) * k2 }; };
+  const zoomTo = (s, px, py, base) => { if (!img()) return; const r = figs[at].getBoundingClientRect(), i = img(), cx = r.left + i.offsetLeft + i.offsetWidth / 2, cy = r.top + i.offsetTop + i.offsetHeight / 2, b = base || z, k2 = s / b.s; z = { s, x: px - cx - (px - cx - b.x) * k2, y: py - cy - (py - cy - b.y) * k2 }; };
   reel.scrollLeft = k * reel.clientWidth; label();
   reel.addEventListener('scroll', () => { const n = Math.round(reel.scrollLeft / reel.clientWidth); if (n === at || !figs[n]) return; reset(); at = n; label(); });
   const mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2], gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -145,14 +145,14 @@ async function saveBackup() {
 function mergeBackup(text) {
   let d; try { d = JSON.parse(text); } catch (e) { return false; }
   const b = d && d.app === 'deep-time' && d.state; if (!b || !Array.isArray(b.saved)) return false;
-  const nums = o => Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => /^[\w:]+$/.test(k) && Number.isFinite(v)), big = f => nums(b[f]).forEach(([k, v]) => { state[f][k] = Math.max(state[f][k] || 0, v); });
-  ['met', 'seen', 'plays'].forEach(big); nums(b.level).forEach(([k, v]) => { if (AIM[k]) state.level[k] = Math.max(1, Math.min(TOP, Math.max(state.level[k] || 1, Math.round(v)))); });
+  const nums = o => Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => /^[\w:-]+$/.test(k) && Number.isFinite(v)), big = f => nums(b[f]).forEach(([k, v]) => { state[f][k] = Math.max(state[f][k] || 0, v); });
+  ['met', 'seen', 'plays'].forEach(big); nums(b.level).forEach(([k, v]) => { if (AIM[k] && !(k === 'sudoku' && state.keep.sudoku)) state.level[k] = Math.max(1, Math.min(TOP, Math.max(state.level[k] || 1, Math.round(v)))); });
   state.saved.push(...b.saved.filter(k => typeof k === 'string' && factAt(k) && !state.saved.includes(k)));
   for (const f of ['best', 'bestAt']) nums(b[f]).forEach(([k, v]) => { const g = GAMES.find(x => x.id === k.split(':')[0]); if (g && (state[f][k] == null || (g.better === 'low' ? v < state[f][k] : v > state[f][k]))) state[f][k] = v; });
   Object.entries(b.days || {}).forEach(([k, v]) => { if (/^\d{4}-\d\d-\d\d$/.test(k) && Array.isArray(v)) state.days[k] = [...new Set([...(state.days[k] || []), ...v.filter(x => GAMES.some(g => g.id === x) || x === 'revise')])]; });
   Object.entries(b.hist || {}).forEach(([k, v]) => { if (GAMES.some(g => g.id === k) && Array.isArray(v) && !(state.hist[k] || []).length) state.hist[k] = v.filter(Number.isFinite).slice(-5); });
   Object.entries(b.review || {}).forEach(([k, r]) => { if (factAt(k) && Array.isArray(r) && r.every(Number.isFinite) && GAPS[r[0]] && (!state.review[k] || r[0] > state.review[k][0])) state.review[k] = [r[0], r[1]]; });
-  const log = Array.isArray(b.log) ? b.log.filter(e => Array.isArray(e) && e.length === 4 && AIM[e[1]] && [e[0], e[2], e[3]].every(Number.isFinite)) : []; if (log.length > state.log.length) state.log = log;
+  const log = Array.isArray(b.log) ? b.log.filter(e => Array.isArray(e) && e.length === 4 && AIM[e[1]] && [e[0], e[2], e[3]].every(Number.isFinite)) : []; if (log.length > state.log.length) state.log = log; if (Array.isArray(b.chess)) state.chess = [...new Set([...state.chess, ...b.chess.filter(t => typeof t === 'string' && /^([1-9]|10):\d{1,2}$/.test(t))])]; const s = b.keep && b.keep.sudoku, grid = a => Array.isArray(a) && a.length === 81 && a.every(Number.isInteger); if (!state.keep.sudoku && s && s.L === levelOf('sudoku') && /^\d{81}$/.test(s.p) && /^[1-9]{81}$/.test(s.a) && grid(s.g) && grid(s.n) && [s.t, s.miss].every(Number.isFinite)) state.keep.sudoku = s;
   save(); return true;
 }
 const backupHTML = () => '<h2>Backup</h2><p class="lead" style="margin:-6px 0 12px">Your favourites and scores are only on this phone. Save them to a file, and you can bring them back if you ever delete the app.</p><div class="tf"><button class="big alt" id="keepall">Save a backup</button><button class="big alt" id="bringback">Bring one back</button></div><input type="file" id="backfile" accept=".json,.txt,application/json,text/plain" hidden>';

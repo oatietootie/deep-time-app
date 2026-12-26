@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 // State ---------------------------------------------------------------------------------
 // In the iPhone app the state is handed in by Swift and saved to UserDefaults; in a browser it's localStorage.
 const KEY = 'deeptime.v1';
-const state = { saved: [], met: {}, seen: {}, best: {}, plays: {}, hist: {}, days: {}, sound: false, review: {}, level: {}, low: {}, bestAt: {}, log: [] };
+const state = { saved: [], met: {}, seen: {}, best: {}, plays: {}, hist: {}, days: {}, sound: false, review: {}, level: {}, low: {}, bestAt: {}, log: [], keep: {}, chess: [] };
 try { Object.assign(state, JSON.parse(window.NATIVE_STATE || localStorage.getItem(KEY) || '{}')); } catch (e) { /* start fresh */ }
 const native = (name, body) => { const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[name]; if (h) { h.postMessage(body); return true; } return false; };
 let saveTimer;
@@ -78,7 +78,7 @@ function nextCard() {
   const n = FEEDS.feed.cards.length + 1;
   // Every sixth card asks which came first. The other extras land in between, so two never meet.
   if (n % 6 === 0) return { type: 'quiz', pair: datedPair() };
-  if (n % 24 === 16) return { type: 'pause', n: n - 1, g: pickOne(GAMES) };
+  if (n % 24 === 16) return { type: 'pause', n: n - 1, g: pickOne(GAMES.filter(g => g.skill !== 'Puzzles')) };
   // Once in every twelve, a fact you've seen before comes back as a question, if one is ready.
   if (n % 12 === 2) { const k = dueFacts().find(k => !FEEDS.feed.cards.some(d => d.q && d.q.k === k && d.a == null)); if (k) return { type: 'recall', q: question(k) }; }
   if (n % 12 === 9 && filter === 'all') return n % 24 === 9 ? { type: 'bender', b: fromPool(benders, BENDERS) } : { type: 'myth', m: fromPool(myths, MYTHS) };
@@ -206,7 +206,7 @@ const HUMAN = 'M50 0a11 11 0 1 1 0 22a11 11 0 1 1 0-22ZM36 26H64Q74 27 75 38L79 
 const HAND = 'M26 198V150Q8 128 4 104Q2 94 10 93T22 104L32 118V34Q32 24 40 24T48 34V92L50 12Q50 2 58 2T66 12L68 92L74 20Q75 11 83 12T90 22L88 98L98 48Q100 40 107 42T112 52L104 126Q100 146 90 156V198Z';
 const factList = c => `<ul class="facts">${c.facts.map((f, i) => { const k = key(c, i), on = state.saved.includes(k); return `<li>${f}<button class="keep${on ? ' saved' : ''}" data-fact="${k}" aria-pressed="${on}" aria-label="Save this fact"><svg viewBox="0 0 24 24">${BONE}</svg></button></li>`; }).join('')}</ul>`;
 // Realistic pictures by paleo-artists who allow reuse. Each one names its artist and links to its source and licence.
-const gallery = c => { const list = PALEO[c.id] || []; return list.length ? `<section class="paleo"><h2>Paleo-art</h2>${list.map((p, k) => `<figure><button class="see" data-k="${k}" aria-label="See this picture full screen"><img src="paleo/${p.f}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${p.note || 'Artist’s picture'}: ${c.name}"></button><figcaption>${credit(p)}</figcaption></figure>`).join('')}<p class="fine">Tap a picture to see it full screen. They’re made smaller to fit your phone.</p></section>` : ''; };
+const gallery = c => { const list = PALEO[c.id] || []; return list.length ? `<section class="paleo"><h2>${c.stars ? 'What it looked like' : 'Paleo-art'}</h2>${list.map((p, k) => `<figure><button class="see" data-k="${k}" aria-label="See this picture full screen"><img src="paleo/${p.f}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${p.note || 'Artist’s picture'}: ${c.name}"></button><figcaption>${credit(p)}</figcaption></figure>`).join('')}<p class="fine">Tap a picture to see it full screen. They’re made smaller to fit your phone.</p></section>` : ''; };
 $('sheet').addEventListener('error', e => { const f = e.target.closest && e.target.closest('figure'); if (f && !f.querySelector('.gone')) { f.querySelector('.see').remove(); f.insertAdjacentHTML('afterbegin', '<p class="gone">Connect to the internet once to load this picture.</p>'); } }, true);
 $('sheet').addEventListener('click', e => { const b = e.target.closest('.keep'), a = e.target.closest('.head .art'); if (b) toggleSave(b.dataset.fact); else if (a) { FX.hop(a); FX.burst({ n: 8, colors: ['#17130f', '#fbf3df'], far: 60 }); } });
 const openAny = id => ageById[id] ? openAge(id) : openSheet(id);
@@ -216,8 +216,8 @@ function openAge(id, top = 0) {
   const p = ageById[id], box = $('sheet'); box.style.setProperty('--c', p.color); box.hidden = false;
   box.innerHTML = `<div class="head">${sheetX}<div style="padding-right:52px"><h1>${p.name}</h1><p>${ageDates(p)}</p></div>${art(p.stars[0])}</div>
   <div class="body">${stripHTML([p], p.note, '', ' solo')}<dl class="stats">${[['Lasted', `${Math.round((p.from - p.to) * 10) / 10} million years${p.to ? '' : ' so far'}`], ['Weather', p.weather], ['The map', p.map], ['Plants', p.plants], ['Ended with', p.end]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
-  <section><h2>Most famous animals</h2>${faces(p)}${alsoList(p)}</section><section><h2>Good to know</h2>${factList(p)}</section></div>`;
-  box.scrollTop = top; box.querySelector('.x').onclick = closeSheet;
+  ${gallery(p)}<section><h2>Most famous animals</h2>${faces(p)}${alsoList(p)}</section><section><h2>Good to know</h2>${factList(p)}</section></div>`;
+  box.scrollTop = top; box.querySelector('.x').onclick = closeSheet; $$(box, '.see').forEach(b => b.onclick = () => openArt(p.id, +b.dataset.k));
   $$(box, '.faces button').forEach(b => b.onclick = () => { const at = box.scrollTop; openSheet(b.dataset.id, () => openAge(id, at)); });
 }
 function openSheet(id, back) {
@@ -233,6 +233,27 @@ function openSheet(id, back) {
   const VW = Math.max(W, H * 1.25), off = (VW - W) / 2;
   box.querySelector('.scale').innerHTML = `<svg viewBox="0 0 ${VW * 100} ${H * 100}"><g transform="translate(${off * 100} ${(H - rh) * 100}) scale(${rh / 2})"><path d="${tiny ? HAND : HUMAN}" fill="#17130f" transform="${tiny ? '' : 'translate(-10 0)'}"/></g><svg x="${(off + rw + gap) * 100}" y="${(H - h) * 100}" width="${w * 100}" height="${h * 100}" viewBox="${bb.x} ${bb.y} ${bb.width} ${bb.height}">${artInner(c.id)}</svg></svg><p>${tiny ? 'Compared with an adult hand.' : 'Compared with an adult person.'} Sizes are approximate.</p>`;
 }
+
+// At the very top of a page, one hard pull down closes it. A gentle one springs back.
+(() => {
+  const box = $('sheet'), tip = $('pulltip'); let from = null, pull = 0, trail = [], moved = 0, push = 0, pushed = 0, armed = false, shut = false;
+  const paint = d => { pull = d; const y = d * .62; box.style.transform = d ? `translateY(${y}px)` : ''; box.style.borderRadius = d ? `${Math.min(26, y / 2)}px ${Math.min(26, y / 2)}px 0 0` : ''; tip.hidden = !d; tip.style.top = `max(calc(var(--top) + 6px), ${y - 48}px)`; const ready = d > 170; if (ready !== tip.classList.contains('on')) { tip.classList.toggle('on', ready); if (ready) haptic('light'); } tip.textContent = ready ? 'Let go to close' : 'Pull harder to close'; };
+  const slide = (to, ms) => box.animate({ transform: [getComputedStyle(box).transform === 'none' ? 'translateY(0)' : getComputedStyle(box).transform, `translateY(${to})`] }, { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+  const close = () => { if (shut || box.hidden) return; shut = true; haptic('light'); beep(300, .06); tip.hidden = true; const a = slide('100%', 220); setTimeout(() => { const x = box.querySelector('.x'); if (x && !box.hidden) x.click(); paint(0); a.cancel(); shut = false; }, 210); };
+  const back = () => { const a = slide('0', 260); paint(0); setTimeout(() => a.cancel(), 260); };
+  box.addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+  // It only counts if the page was already resting at the top, so a fast scroll up to the top never closes it by accident.
+  box.addEventListener('touchstart', e => { if (pull && !shut) back(); const t = e.touches[0]; from = e.touches.length === 1 && !shut && box.scrollTop <= 0 && performance.now() - moved > 200 ? { x: t.clientX, y: t.clientY } : null; trail = []; }, { passive: true });
+  box.addEventListener('touchmove', e => {
+    if (!from) return; const t = e.touches[0], dx = t.clientX - from.x, dy = t.clientY - from.y;
+    if (e.touches.length > 1) { from = null; if (pull) back(); return; } if (!pull && Math.hypot(dx, dy) < 4) return; /* still a tap */ if (!pull && (dy <= 0 || Math.abs(dx) > dy)) { from = null; return; }
+    if (e.cancelable) e.preventDefault(); trail = [...trail, [performance.now(), dy]].slice(-6); if (pull || dy > 8) paint(Math.max(0, dy));
+  }, { passive: false });
+  const end = e => { if (!from) return; from = null; if (!pull) return; const now = performance.now(), a = trail.find(p => now - p[0] < 120), z = trail[trail.length - 1], speed = a && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0; if (e.type === 'touchend' && (pull > 170 || (pull > 90 && speed > 1.3))) close(); else back(); };
+  box.addEventListener('touchend', end); box.addEventListener('touchcancel', end);
+  // The same with a mouse wheel or trackpad on a computer. Only a scroll that began at the top counts, so a long flick up never closes it.
+  box.addEventListener('wheel', e => { const now = performance.now(); if (now - pushed > 260) { push = 0; armed = box.scrollTop <= 0 && now - moved > 350; } pushed = now; if (!armed || box.scrollTop > 0 || e.deltaY >= 0) { push = 0; return; } push -= e.deltaY; if (push > 420) { push = 0; armed = false; close(); } }, { passive: true });
+})();
 
 // Games page ----------------------------------------------------------------------------------
 function dailyThree() { const d = new Date(), r = rng(d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate()), a = [...GAMES]; for (let i = 0; i < 5; i++) r(); const out = []; for (const s of ['Speed', 'Memory', 'Focus']) { const g = a.filter(x => x.skill === s && x.id !== 'breathe'); out.push(g[Math.floor(r() * g.length)]); } return out; }

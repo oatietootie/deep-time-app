@@ -55,8 +55,8 @@ const FX = (() => {
   const held = new Map();
   document.addEventListener('pointerdown', e => {
     const a = app.getBoundingClientRect(); at = { x: e.clientX - a.left, y: e.clientY - a.top };
-    if (e.target.closest('#play')) fx.ring();
-    const b = e.target.closest('button'); if (!b || b.disabled || still.matches || b.matches('.time, .fill')) return;
+    if (e.target.closest('#play') && !e.target.closest('.calm')) fx.ring();
+    const b = e.target.closest('button'); if (!b || b.disabled || still.matches || b.matches('.time, .fill, .calm *')) return;
     const s = b.offsetWidth > 150 ? .95 : .87; held.set(e.pointerId, [b, b.animate({ scale: ['1', String(s)] }, { duration: 70, fill: 'forwards' }), s]);
   }, true);
   const release = e => { const h = held.get(e.pointerId); if (!h) return; held.delete(e.pointerId); h[1].cancel(); h[0].animate({ scale: [String(h[2]), '1.05', '1'] }, { duration: 260, easing: 'ease-out' }); };

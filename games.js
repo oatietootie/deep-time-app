@@ -1,4 +1,4 @@
-// Eighteen short games. Each one has run(el, api, L), where L is your level from 1 to 10; the api handles timers, the score line and the end screen.
+// The short games (Sudoku and chess are in puzzles.js). Each one has run(el, api, L), where L is your level from 1 to 10; the api handles timers, the score line and the end screen.
 // better: 'high' or 'low' says which scores count as an improvement. clock: starts with a 3, 2, 1.
 
 const rand = n => Math.floor(Math.random() * n);
@@ -234,7 +234,7 @@ const GAMES = [
     how: 'Ten paintings by real paleo-artists. Pick the animal each one shows.',
     run(el, api) {
       // Photos of fossils or models, and scenes with several kinds of animal, would be unfair, so they stay out.
-      const usable = Object.entries(PALEO).flatMap(([id, l]) => l.filter(p => !p.mix && !p.photo).map(p => ({ c: byId[id], p })));
+      const usable = Object.entries(PALEO).filter(([id]) => byId[id]).flatMap(([id, l]) => l.filter(p => !p.mix && !p.photo).map(p => ({ c: byId[id], p })));
       const seen = new Set(), qs = shuffle(usable).filter(q => !seen.has(q.c.id) && seen.add(q.c.id)).slice(0, 10), zoom = 1 + (api.L - 1) * .33; let i = 0, score = 0;
       const round = () => { const { c, p } = qs[i], opts = shuffle([c, ...shuffle(CREATURES.filter(x => x !== c)).sort((a, b) => (b.g === c.g) - (a.g === c.g)).slice(0, 3)]); let done = false; api.hud(`${i + 1} of 10`);
         el.innerHTML = `<div class="shot"><img alt="A painting of a prehistoric animal" src="paleo/${p.f}"></div><div class="opts">${opts.map(o => `<button class="big">${o.name}</button>`).join('')}</div><p class="sub"></p>`;
@@ -262,7 +262,7 @@ const GAMES = [
       round();
     } }
 ];
-const SKILLS = { Speed: 'Reactions and quick thinking', Memory: 'Hold more in your head', Focus: 'Attention and self-control', Knowledge: 'Put your facts to work' };
+const SKILLS = { Puzzles: 'Take your time and think it through', Speed: 'Reactions and quick thinking', Memory: 'Hold more in your head', Focus: 'Attention and self-control', Knowledge: 'Put your facts to work' };
 
 // Shared by the feed quiz and "Who lived first?"
 function datedPair(most = 999) { let a, b, gap; do { a = pickOne(CREATURES); b = pickOne(CREATURES); gap = Math.abs(a.from - b.from); } while (gap < 12 || gap > most); return [a, b]; }
@@ -293,14 +293,14 @@ function openGame(id) {
   paintSnd(); snd.onclick = () => { state.sound = !state.sound; save(); paintSnd(); beep(523, .15); toast(`Sound ${state.sound ? 'on' : 'off'}`); };
   const clear = () => { over = true; timers.forEach(clearTimeout); timers.forEach(clearInterval); timers.clear(); };
   stopGame = clear;
-  const close = () => { clear(); stopGame = null; box.hidden = true; box.innerHTML = ''; renderGames(); };
+  let ending = null; const close = () => { /* leaving during the final celebration still counts the round */ if (ending) ending(); clear(); stopGame = null; box.hidden = true; box.innerHTML = ''; renderGames(); };
   box.querySelector('.x').onclick = close;
   const fmt = v => `${v}<small>${g.unit}</small>`;
   let L = levelOf(g.id); const levels = !!AIM[g.id], best = () => bestOf(g.id, L);
 
-  const intro = () => { const ready = g.quiet ? Math.min(10, dueFacts().length) : 0; stage.innerHTML = `${art(g.art, 'hero')}<h1>${g.name}</h1><p class="how">${g.how}${twist(g.id, L) ? ` ${twist(g.id, L)}` : ''}</p>${g.quiet ? `<p class="how"><b>${ready ? `${ready} ${ready === 1 ? 'question' : 'questions'} this time` : 'Nothing is ready yet'}</b></p>` : ''}${levels ? `<p class="how lv"><b>Level ${L}</b><span>${goalWords(g, L)} ${L < TOP ? 'to move up' : 'to beat the game'}.${best() != null ? ` Your best here is ${best()}${g.unit === '%' ? '%' : ` ${g.unit}`}.` : ''}</span></p>` : ''}<button class="big" id="start">Start</button>`; stage.querySelector('#start').onclick = start; };
+  const intro = () => { const kept = g.kept && g.kept(), ready = g.quiet ? Math.min(10, dueFacts().length) : 0; stage.innerHTML = `${art(g.art, 'hero')}<h1>${g.name}</h1><p class="how">${g.how}${twist(g.id, L) ? ` ${twist(g.id, L)}` : ''}</p>${g.quiet ? `<p class="how"><b>${ready ? `${ready} ${ready === 1 ? 'question' : 'questions'} this time` : 'Nothing is ready yet'}</b></p>` : ''}${levels ? `<p class="how lv"><b>Level ${L}</b><span>${goalWords(g, L)} ${L < TOP ? 'to move up' : 'to beat the game'}.${best() != null ? ` Your best here is ${best()}${g.unit === '%' ? '%' : ` ${g.unit}`}.` : ''}</span></p>` : ''}<div class="links"><button class="big" id="start">${kept ? 'Carry on' : 'Start'}</button>${kept ? '<button class="big alt" id="anew">New puzzle</button>' : ''}</div>`; stage.querySelector('#start').onclick = start; if (kept) stage.querySelector('#anew').onclick = () => { g.drop(); start(); }; };
   const start = () => {
-    clear(); over = false; timers = new Set(); named = {}; streak = 0; L = levelOf(g.id); stage.innerHTML = ''; hud.textContent = ''; bar.style.visibility = 'hidden'; bar.classList.remove('low'); let ends = 0, total = 0;
+    clear(); over = false; ending = null; timers = new Set(); named = {}; streak = 0; L = levelOf(g.id); stage.innerHTML = ''; hud.textContent = ''; bar.style.visibility = 'hidden'; bar.classList.remove('low'); let ends = 0, total = 0;
     const live = fn => () => { if (!over) fn(); };
     const api = { L,
       hud: t => { hud.textContent = t; },
@@ -316,7 +316,7 @@ function openGame(id) {
       tick: chips => { haptic('light'); beep(440, .04); if (chips) FX.burst({ n: chips, far: 48 }); },
       flip: (el, change) => { el.animate({ transform: ['perspective(500px) rotateY(0)', 'perspective(500px) rotateY(90deg)', 'perspective(500px) rotateY(0)'] }, { duration: 240 }); api.later(change, 110); },
       crawl: (el, dx, dy, ms) => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate({ translate: ['0 0', `${dx}px ${dy}px`] }, { duration: ms, fill: 'forwards' }); }, tone: i => { haptic('light'); beep([262, 330, 392, 523][i], .2); },
-      end: (score, note = '') => { if (over) return; clear(); finish(score, note); }
+      endSoon: (ms, score, note) => { ending = () => { ending = null; api.end(score, note); }; api.later(() => ending && ending(), ms); }, end: (score, note = '') => { if (over) return; clear(); finish(score, note); }
     };
     const go = () => { stage.innerHTML = ''; g.run(stage, api, L); };
     if (!g.clock) return go();

@@ -150,7 +150,7 @@ p { margin: 0; }
 #sheet .head { position: relative; background: var(--c); color: var(--ink); padding: calc(var(--top) + 12px) 18px 18px; }
 #sheet .head .x { position: absolute; right: 14px; top: calc(var(--top) + 12px); z-index: 1; }
 #sheet .head .art { width: 100%; display: block; margin-top: 14px; }
-#sheet h1 { font-size: 42px; overflow-wrap: anywhere; }
+#sheet { overscroll-behavior-y: none; } #sheet h1 { font-size: 42px; overflow-wrap: anywhere; }
 #sheet .head p { font-weight: 550; margin-top: 4px; }
 .body { padding: 22px 18px calc(34px + var(--bot)); display: grid; gap: 26px; }
 .body h2 { font-size: 25px; margin-bottom: 10px; }
@@ -322,5 +322,38 @@ p { margin: 0; }
 @media (max-height: 700px) { .info { gap: 6px; } .fact { font-size: 17px; } .info h2 { font-size: 30px; } .rail { gap: 2px; } .ends { display: none; } .flat .in { gap: 14px; padding-bottom: 12px; } .flat h2 { font-size: 30px; } .rows { gap: 10px; } .rows i { height: 26px; } .flat .note { font-size: 16px; } .clue { font-size: 18px; } .trio { gap: 8px; } .trio .big { min-height: 56px; font-size: 17px; } .trio .art { max-height: 44px; } #stage { gap: 12px; } #stage .art.hero { max-height: 28%; } #stage .how { font-size: 17px; } .score { font-size: 72px; } }
 @media (prefers-reduced-motion: reduce) { .card.on .breathe, .card.on .swim, .over, .page, .pop, .bug, .bug .art, .cell::after, #time i, #tabs svg { animation-duration: .01s; animation-iteration-count: 1; } }
 
+/* Pulling a page down to close it */
+#pulltip { position: absolute; z-index: 5; top: calc(var(--top) + 12px); left: 50%; transform: translateX(-50%); padding: 9px 16px; border-radius: 20px; background: var(--ink); color: var(--bone); font-size: 15px; font-weight: 650; white-space: nowrap; transition: background-color .15s, color .15s; }
+#pulltip.on { background: var(--go); color: var(--ink); }
+
+/* Sudoku */
+.sud { position: relative; display: grid; aspect-ratio: 1; grid-template: repeat(9, minmax(0, 1fr)) / repeat(9, minmax(0, 1fr)); gap: 1px; width: 100%; max-width: min(100%, 56vh); margin: 0 auto; padding: 3px; background: var(--ink); border-radius: 12px; overflow: hidden; touch-action: none; }
+.sud button { position: relative; min-height: 0; background: #fbf3df; color: #2a5fae; font: 700 clamp(19px, 6cqw, 27px)/1 var(--display); display: grid; place-items: center; transition: background-color .16s; }
+.sud button:nth-child(3n):not(:nth-child(9n)) { margin-right: 2px; } .sud button:nth-child(n+19):nth-child(-n+27), .sud button:nth-child(n+46):nth-child(-n+54) { margin-bottom: 2px; }
+.sud .given { color: var(--ink); font-weight: 800; background: #f1e6ca; }
+.sud .near { background: #e3dcf5; } .sud .same { background: #ffe48a; } .sud .sel { background: #ffd029; } .sud .wrong { background: #f3b3a6; color: #8d1f10; } .sud .sel.wrong { background: #ef9583; }
+.sud button:focus-visible { outline-offset: -3px; outline-color: var(--ink); }
+.sud i { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; padding: 1px; font: 650 10px/1 -apple-system, "Segoe UI", sans-serif; color: #5b4f43; } .sud i b { display: grid; place-items: center; font-weight: inherit; }
+.nums { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.nums button { height: 58px; border-radius: 12px; background: var(--ink); color: var(--bone); font: 800 25px/1 var(--display); display: grid; align-content: center; justify-items: center; gap: 3px; transition: opacity .3s; } .nums small { font: 600 11px/1 -apple-system, "Segoe UI", sans-serif; color: var(--dim); min-height: 11px; }
+.nums button:disabled { opacity: .2; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tools button, .hint { min-height: 46px; border-radius: 14px; font-size: 16px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--ink); transition: background-color .15s, color .15s; }
+.tools [aria-pressed=true] { background: var(--ink); color: var(--bone); }
+
+/* Chess */
+.chess { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; max-width: min(100%, 62vh); margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 3px var(--ink); touch-action: none; }
+.chess > button { position: relative; aspect-ratio: 1; transition: background-color .16s; } .chess .lt { background: #f6ecd4; } .chess .dk { background: #7896b8; }
+.chess > button:focus-visible { outline-offset: -3px; outline-color: var(--ink); }
+.chess .was { box-shadow: inset 0 0 0 99px #ffd84a73; } .chess .sel { box-shadow: inset 0 0 0 99px #ffd029d9; } .chess .over1 { box-shadow: inset 0 0 0 4px var(--ink); }
+.chess .can::after { content: ""; position: absolute; inset: 35%; border-radius: 50%; background: #17130f80; animation: egg .16s ease-out; } .chess .take::after { inset: 5%; background: none; border: 4px solid #17130f80; }
+.chess .chk { background: radial-gradient(circle, #f0533a 25%, #f0533a66 70%); }
+.men { position: absolute; inset: 0; pointer-events: none; }
+.men span { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; transition: transform .24s cubic-bezier(.25, .8, .3, 1), opacity .2s; will-change: transform; } .men .top { z-index: 1; } .men .gone { opacity: 0; } .men .held { z-index: 2; transition: none; filter: drop-shadow(0 6px 5px #17130f66); }
+.men svg { display: block; width: 100%; height: 100%; padding: 4%; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.men .wh { fill: #fffdf7; stroke: #17130f; } .men .bk { fill: #2a221b; stroke: #0d0a08; } .men .ln { fill: none; } .men .bk .ln { stroke: #fbf3df; } .men .wh .dot { fill: #17130f; } .men .bk .dot { fill: #fbf3df; stroke: none; }
+.under { display: flex; align-items: center; justify-content: space-between; gap: 14px; } .under .tries { margin: 0; } .tries i.off { background: #a32a1a; border-color: #a32a1a; } .hint { padding: 0 24px; }
+#stage .sub { text-wrap: balance; }
+@media (max-height: 700px) { .nums button { height: 50px; } .tools button, .hint { min-height: 42px; } .sud { max-width: min(100%, 52vh); } }
 /* Opened from the Home Screen: fill the whole screen, including behind the home bar. */
 @media (display-mode: standalone) { html, body { height: 100vh; } }

@@ -20,7 +20,8 @@ const CREATURES = [
     'A fossil T. rex poo found in Canada was 44 cm long and full of crushed bone.',
     'It had around 60 teeth. The longest were about 30 cm, counting the root.',
     'Tyrannosaur babies were only about a metre long when they hatched, roughly the size of a small dog.',
-    'Its eyes faced forwards, which helped it judge how far away its prey was.'] },
+    'Its eyes faced forwards, which helped it judge how far away its prey was.',
+    'It mainly hunted big plant-eaters such as Edmontosaurus and Triceratops. Healed bites show some got away.'] },
   { id: 'triceratops', name: 'Triceratops', say: 'try-SEH-ra-tops', means: 'Three-horned face', g: 'dino', from: 68, to: 66, place: 'Western North America', size: 8.5, dim: 'long', mass: '6 to 9 tonnes', diet: 'Plants', scene: 'plain', facts: [
     'Healed wounds on its frill match the shape of another Triceratops’ horns. They fought each other.',
     'It had up to 800 teeth, stacked in columns so new ones were always ready to replace old ones.',
@@ -38,7 +39,8 @@ const CREATURES = [
     'It had feathers but couldn’t fly. Its arms were far too short.',
     'One was found with a pterosaur bone in its belly, left over from a meal.',
     'Its tail was stiffened by long bony rods, which helped it balance in sharp turns.',
-    'The curved claw on each foot was about 6.5 cm long, measured around the outside.'] },
+    'The curved claw on each foot was about 6.5 cm long, measured around the outside.',
+    'It probably hunted small animals most of the time, and sheep-sized Protoceratops when it could.'] },
   { id: 'spinosaurus', name: 'Spinosaurus', say: 'SPINE-oh-SORE-us', means: 'Spine lizard', g: 'dino', from: 100, to: 94, place: 'North Africa', size: 14, dim: 'long', mass: 'About 7 tonnes', diet: 'Fish and meat', scene: 'swamp', facts: [
     'It may be the longest meat-eating dinosaur ever found, longer than T. rex.',
     'Its tail was shaped like a tall paddle. Scientists still argue over whether it swam or waded.',
@@ -47,7 +49,8 @@ const CREATURES = [
     'Its teeth were smooth cones, ideal for gripping slippery fish.',
     'Its leg bones were unusually dense, like a penguin’s. That may have helped it stay underwater.',
     'Its nostrils sat well back from the tip of its snout, so it could breathe while its jaws were in the water.',
-    'It shared its rivers with giant sawfish-like fish, which were probably on the menu.'] },
+    'It shared its rivers with giant sawfish-like fish, which were probably on the menu.',
+    'It mainly hunted big fish, including giant lungfish and coelacanths, and probably small dinosaurs too.'] },
   { id: 'ankylosaurus', name: 'Ankylosaurus', say: 'an-KIE-loh-SORE-us', means: 'Fused lizard', g: 'dino', from: 68, to: 66, place: 'Western North America', size: 7, dim: 'long', mass: '5 to 8 tonnes', diet: 'Plants', scene: 'fern', facts: [
     'Its tail club was solid bone and could swing hard enough to break a predator’s leg.',
     'Some of its close relatives even had armoured eyelids.',
@@ -110,7 +113,8 @@ const CREATURES = [
     'Only about 14 skeletons have ever been found.',
     'A fossil described in 2025 has extra feathers that fill the gap between wing and body, a sign it could fly.',
     'It lived on islands in a warm, shallow sea that covered much of Europe.',
-    'Soft mud at the bottom of lagoons was so fine that it kept the prints of its feathers.'] },
+    'Soft mud at the bottom of lagoons was so fine that it kept the prints of its feathers.',
+    'It probably hunted insects, small lizards and anything else it could swallow whole.'] },
   { id: 'coelophysis', name: 'Coelophysis', say: 'SEE-loh-FIE-sis', means: 'Hollow form', g: 'dino', from: 215, to: 200, place: 'Southwestern USA', size: 3, dim: 'long', mass: 'About 20 kg', diet: 'Small animals', scene: 'desert', facts: [
     'A Coelophysis skull has been to space. It flew on the space shuttle Endeavour in 1998.',
     'Hundreds of them were found buried together at Ghost Ranch in New Mexico.',
@@ -119,7 +123,8 @@ const CREATURES = [
     'Its bones were hollow, which kept it light. That’s where its name comes from.',
     'It had a wishbone, just like a bird.',
     'It had four fingers on each hand, but only three of them were any use.',
-    'It’s the state fossil of New Mexico.'] },
+    'It’s the state fossil of New Mexico.',
+    'It mainly hunted small reptiles, including little land-living cousins of crocodiles.'] },
 
   { id: 'sacabambaspis', name: 'Sacabambaspis', say: 'SACK-a-bam-BASS-pis', means: 'Shield from Sacabamba', g: 'sea', from: 470, to: 453, place: 'Bolivia and beyond', size: .35, dim: 'long', mass: 'Unknown', diet: 'Probably tiny bits of food', scene: 'reef', facts: [
     'Its eyes sat right at the front of its head, like the headlights on a car.',
@@ -156,7 +161,8 @@ const CREATURES = [
     'Its body was covered in neat rows of small, bony scales.',
     'It mixes features from different kinds of fish, so scientists still argue about where it fits.',
     'It swam in the same sea as Entelognathus, the fish with one of the first faces.',
-    'It lived about 190 million years before the first known dinosaurs.'] },
+    'It lived about 190 million years before the first known dinosaurs.',
+    'It probably hunted small sea creatures such as worms, but nobody has found one of its meals.'] },
   { id: 'livyatan', name: 'Livyatan', say: 'liv-EYE-a-tan', means: 'Sea monster, in Hebrew', g: 'sea', from: 9.9, to: 8.9, place: 'Peru', size: 15, dim: 'long (roughly)', mass: 'Unknown, but huge', diet: 'Probably other whales', scene: 'deep', facts: [
     'Its biggest teeth were over 36 cm long, longer than a school ruler.',
     'It was a relative of sperm whales, but it probably hunted big prey instead of squid.',
@@ -165,7 +171,8 @@ const CREATURES = [
     'Its head alone was about 3 metres long.',
     'Megalodon lived at the same time, so the two giants may have competed for food.',
     'It was found in a desert in Peru that used to be sea floor.',
-    'It was first called Leviathan, but an extinct elephant relative already had that name.'] },
+    'It was first called Leviathan, but an extinct elephant relative already had that name.',
+    'It probably hunted medium-sized baleen whales, which were full of energy-rich fat.'] },
   { id: 'argentavis', name: 'Argentavis', say: 'AR-jen-TAY-viss', means: 'Bird of Argentina', g: 'beast', from: 9, to: 6, place: 'Argentina', size: 6.5, dim: 'wingspan (roughly)', vis: 6.5, mass: 'About 70 kg', diet: 'Meat, probably often from dead animals', scene: 'dusk', facts: [
     'It’s one of the biggest flying birds ever, with wings wider than most cars are long.',
     'It weighed about 70 kg, as much as a grown-up person.',
@@ -174,7 +181,8 @@ const CREATURES = [
     'Scientists think it could glide at around 67 km/h.',
     'It was nearly five times as heavy as the biggest condors alive today.',
     'It came from an extinct family of giant birds that looked a lot like condors.',
-    'It was so big that it may have scared other hunters away from their meals.'] },
+    'It was so big that it may have scared other hunters away from their meals.',
+    'It probably lived mostly off animals already dead, but could also catch hare-sized prey and swallow it whole.'] },
   { id: 'thylacosmilus', name: 'Thylacosmilus', say: 'THIGH-la-koh-SMILE-us', means: 'Pouched sabre', g: 'beast', from: 9, to: 3, place: 'Argentina', size: 1.5, dim: 'long (roughly)', mass: '80 to 120 kg', diet: 'Meat', scene: 'plain', facts: [
     'It looked like a sabre-toothed cat, but it was closer to kangaroos and koalas.',
     'Its sabre teeth never stopped growing.',
@@ -183,7 +191,8 @@ const CREATURES = [
     'It had no front teeth at the top, which is very odd for a meat eater.',
     'A 2020 study suggests it may have eaten the soft insides of animals that were already dead.',
     'The roots of its sabres were so long that they reached back past its eyes.',
-    'It was about the size of a jaguar.'] },
+    'It was about the size of a jaguar.',
+    'It fed on South America’s hoofed plant-eaters, though scientists argue over whether it hunted them or found them dead.'] },
   { id: 'australopithecus', name: 'Australo\u00adpithecus', say: 'oss-TRAL-oh-PITH-e-kus', means: 'Southern ape', g: 'beast', from: 4.2, to: 2, place: 'East and southern Africa', size: 1.3, dim: 'tall (roughly)', vis: .7, mass: '25 to 45 kg', diet: 'Mostly plants', scene: 'plain', facts: [
     'It walked on two legs like us, but its brain was only about a third as big as ours.',
     'The most famous one is Lucy. She’s named after a Beatles song.',
@@ -201,7 +210,8 @@ const CREATURES = [
     'It was named before anyone had come up with the word “dinosaur”.',
     'Its tail ended in a fin, a bit like an upside-down shark’s.',
     'It breathed air, so it had to keep coming back up to the surface.',
-    'The last mosasaurs vanished at the same time as T. rex.'] },
+    'The last mosasaurs vanished at the same time as T. rex.',
+    'It mainly hunted large fish and sea turtles, and sometimes other mosasaurs.'] },
   { id: 'archelon', name: 'Archelon', say: 'AR-kell-on', means: 'Ruling turtle', g: 'sea', from: 80, to: 74, place: 'Seas over North America', size: 4.6, dim: 'long', mass: '2 to 3 tonnes', diet: 'Soft sea animals', scene: 'sea', facts: [
     'It’s the largest sea turtle ever found: longer than most cars.',
     'Its shell wasn’t solid. It was a bony frame, probably covered in leathery skin.',
@@ -210,7 +220,8 @@ const CREATURES = [
     'From flipper to flipper it stretched about 4 metres.',
     'One famous skeleton is missing a back flipper. The turtle lost it when young and lived on for years.',
     'It had a strong, hooked beak and no teeth.',
-    'Its closest living relative is probably the leatherback turtle.'] },
+    'Its closest living relative is probably the leatherback turtle.',
+    'It probably hunted slow, drifting animals such as jellyfish and squid, and maybe shellfish.'] },
   { id: 'elasmosaurus', name: 'Elasmosaurus', say: 'el-LAZZ-moh-SORE-us', means: 'Thin plate lizard', g: 'sea', from: 81, to: 77, place: 'Seas over North America', size: 10.3, dim: 'long', mass: 'About 3 tonnes', diet: 'Fish and squid', scene: 'sea', facts: [
     'Its neck had 72 bones. You have seven, and so does a giraffe.',
     'The scientist who first rebuilt it put the head on the end of the tail by mistake.',
@@ -219,7 +230,8 @@ const CREATURES = [
     'Its neck was longer than the rest of its body and tail put together.',
     'It was found in Kansas, right in the middle of the USA. That used to be sea.',
     'It “flew” through the water using four big flippers.',
-    'One of its distant relatives was found with an unborn baby inside, so they probably gave birth at sea.'] },
+    'One of its distant relatives was found with an unborn baby inside, so they probably gave birth at sea.',
+    'It mainly hunted small fish and squid-like animals, snapping them up with long, thin teeth.'] },
   { id: 'deinosuchus', name: 'Deinosuchus', say: 'DIE-noh-SOO-kus', means: 'Terrible crocodile', g: 'beast', from: 82, to: 73, place: 'North America', size: 10.5, dim: 'long', mass: 'About 5 tonnes or more', diet: 'Turtles, dinosaurs, anything', scene: 'swamp', facts: [
     'This giant croc relative hunted dinosaurs. Its bite marks have been found on their bones.',
     'Its teeth were thick and blunt, about the size of bananas, and good for cracking turtle shells.',
@@ -228,7 +240,8 @@ const CREATURES = [
     'A 2025 study suggests it coped with salt water, so it may have swum across an ancient sea.',
     'It had two mystery holes at the end of its snout. Nobody knows what they were for.',
     'It died out several million years before T. rex appeared.',
-    'Its back was covered in thick, lumpy plates of bone.'] },
+    'Its back was covered in thick, lumpy plates of bone.',
+    'It mostly hunted sea turtles near the coast, and duck-billed dinosaurs that came down to the water.'] },
   { id: 'allosaurus', name: 'Allosaurus', say: 'AL-oh-SORE-us', means: 'Different lizard', g: 'dino', from: 155, to: 145, place: 'USA and Portugal', size: 8.5, dim: 'long', mass: 'About 2 tonnes', diet: 'Meat', scene: 'fern', facts: [
     'It was one of the top hunters of the Jurassic, about 80 million years before T. rex.',
     'One famous skeleton, nicknamed Big Al, has 19 broken or infected bones.',
@@ -237,7 +250,8 @@ const CREATURES = [
     'A single quarry in Utah has given up the bones of more than 40 of them.',
     'Its bite was weak for its size. One idea is that it slammed its upper jaw down like a hatchet.',
     'A hole in one tail bone matches a Stegosaurus spike, so its dinner fought back.',
-    'It’s the state fossil of Utah.'] },
+    'It’s the state fossil of Utah.',
+    'It mainly hunted plant-eaters such as Stegosaurus, Camptosaurus and young long-necked dinosaurs.'] },
   { id: 'suchomimus', name: 'Suchomimus', say: 'SOO-koh-MIME-us', means: 'Crocodile mimic', g: 'dino', from: 121, to: 113, place: 'Niger', size: 10.5, dim: 'long', mass: 'About 2.5 to 4 tonnes', diet: 'Fish and meat', scene: 'swamp', facts: [
     'Its long, narrow snout looks so much like a crocodile’s that it was named after one.',
     'It had more than 100 teeth, shaped like cones for holding slippery fish.',
@@ -246,7 +260,8 @@ const CREATURES = [
     'It shared those rivers with Sarcosuchus, a crocodile relative longer than a car.',
     'It was a cousin of Spinosaurus, but with a much lower ridge on its back.',
     'Its bones were less dense than those of Spinosaurus, so it probably waded instead of diving.',
-    'The tip of its snout was wider than the part behind it, a handy shape for grabbing fish.'] },
+    'The tip of its snout was wider than the part behind it, a handy shape for grabbing fish.',
+    'It mainly hunted fish. Its cousin Baryonyx was found with fish scales and a young dinosaur in its belly.'] },
   { id: 'deinocheirus', name: 'Deinocheirus', say: 'DINE-oh-KYE-rus', means: 'Terrible hand', g: 'dino', from: 71, to: 69, place: 'Mongolia', size: 11, dim: 'long', mass: 'About 6 tonnes', diet: 'Plants and fish', scene: 'swamp', facts: [
     'For almost 50 years, nearly all anyone had was a pair of giant arms. The rest was a mystery.',
     'Its arms were about 2.4 metres long, longer than a grown-up is tall.',
@@ -264,7 +279,8 @@ const CREATURES = [
     'It was a top hunter in North America long before T. rex.',
     'Scans of its skull suggest it had a very good sense of smell.',
     'It was a cousin of Giganotosaurus, not of T. rex.',
-    'Its best-known fossils come from Oklahoma and Texas, but similar teeth turn up as far away as Maryland.'] },
+    'Its best-known fossils come from Oklahoma and Texas, but similar teeth turn up as far away as Maryland.',
+    'It probably hunted big plant-eaters such as Tenontosaurus, and young long-necked dinosaurs.'] },
   { id: 'giganotosaurus', name: 'Giganotosaurus', say: 'JIG-an-OH-toe-SORE-us', means: 'Giant southern lizard', g: 'dino', from: 99, to: 97, place: 'Argentina', size: 12.5, dim: 'long', mass: 'About 6 to 8 tonnes', diet: 'Meat', scene: 'desert', facts: [
     'It was about as long as T. rex, but not as heavily built.',
     'A fossil hunter called Rubén Carolini found it in 1993 while driving a dune buggy.',
@@ -273,7 +289,8 @@ const CREATURES = [
     'It lived about 30 million years before T. rex, on a different continent.',
     'Its skull was more than 1.5 metres long.',
     'It shared its land with huge long-necked dinosaurs, which it may have hunted.',
-    'A second jaw bone suggests that some grew even bigger than the first one found.'] },
+    'A second jaw bone suggests that some grew even bigger than the first one found.',
+    'Its main prey was probably young long-necked dinosaurs, such as Andesaurus and Limaysaurus.'] },
   { id: 'edmontosaurus', name: 'Edmontosaurus', say: 'ed-MON-toh-SORE-us', means: 'Lizard from Edmonton', g: 'dino', from: 73, to: 66, place: 'USA and Canada', size: 11, dim: 'long', mass: 'About 5 to 6 tonnes', diet: 'Plants', scene: 'plain', facts: [
     'Some were buried so well that the shape of their skin survived. They’re called dinosaur mummies.',
     'One fossil shows a soft, fleshy comb on its head, a bit like a rooster’s.',
@@ -291,7 +308,8 @@ const CREATURES = [
     'A wavy, bony crest ran along the top of its snout.',
     'Three skeletons were described together: one adult and two younger ones.',
     'It had three fingers on each hand. T. rex had only two.',
-    'Its full name, Yutyrannus huali, means “beautiful feathered tyrant”.'] },
+    'Its full name, Yutyrannus huali, means “beautiful feathered tyrant”.',
+    'It probably hunted big plant-eaters. Bones of a long-necked dinosaur were reportedly found with its skeletons.'] },
   { id: 'utahraptor', name: 'Utahraptor', say: 'YOO-tah-RAP-tor', means: 'Utah’s thief', g: 'dino', from: 135, to: 130, place: 'Utah, USA', size: 5.5, dim: 'long', mass: 'About 300 kg', diet: 'Meat', scene: 'fern', facts: [
     'It’s one of the biggest raptors ever found, many times heavier than Velociraptor.',
     'The curved claw on each foot was over 20 cm long.',
@@ -300,7 +318,8 @@ const CREATURES = [
     'It’s the state dinosaur of Utah, thanks to a campaign started by a 10-year-old.',
     'No feathers have been found with it yet, but its close relatives had them, so it probably did too.',
     'It was stocky with strong legs, so it was probably built for ambush, not long chases.',
-    'It lived more than 50 million years before Velociraptor.'] },
+    'It lived more than 50 million years before Velociraptor.',
+    'It probably hunted plant-eaters related to Iguanodon. Bones of some lie in the same block of rock as the pack.'] },
   { id: 'pachyrhinosaurus', name: 'Pachyrhino\u00adsaurus', say: 'PAK-ee-RINE-oh-SORE-us', means: 'Thick-nosed lizard', g: 'dino', from: 73.5, to: 69, place: 'Canada and Alaska', size: 7, dim: 'long', mass: 'About 3 to 4 tonnes', diet: 'Plants', scene: 'ice', facts: [
     'Where its cousins had a nose horn, it had a huge, thick lump of bone.',
     'It may have used that lump for shoving matches with rivals.',
@@ -318,7 +337,8 @@ const CREATURES = [
     'The bone in its skull was full of tiny hollows, a bit like polystyrene. That made it strong but light.',
     'Many dinosaurs on its island were unusually small, which may have made them easier to catch.',
     'It was a pterosaur, not a dinosaur, and a close relative of Quetzalcoatlus.',
-    'Its full name, Hatzegopteryx thambema, uses a Greek word for a monster or terror.'] },
+    'Its full name, Hatzegopteryx thambema, uses a Greek word for a monster or terror.',
+    'It probably hunted small dinosaurs, such as young Zalmoxes and baby long-necks, on foot.'] },
   { id: 'quetzalcoatlus', name: 'Quetzalcoatlus', say: 'KET-zal-koh-AT-lus', means: 'Feathered serpent god', g: 'beast', from: 68, to: 66, place: 'Texas, USA', size: 10.5, dim: 'wingspan', vis: 4.6, mass: 'About 200 to 250 kg', diet: 'Small animals', scene: 'dusk', facts: [
     'It was as tall as a giraffe, and it could fly.',
     'With wings about 10 metres across, it was as wide as a small aeroplane.',
@@ -328,7 +348,8 @@ const CREATURES = [
     'A student found the first one in Texas in 1971.',
     'It’s named after Quetzalcoatl, a feathered snake god of the Aztecs.',
     'Its wing bones were hollow, with walls only a few millimetres thick.',
-    'Its huge beak had no teeth at all.'] },
+    'Its huge beak had no teeth at all.',
+    'Its main prey was probably lizards, baby dinosaurs and anything else small enough to swallow whole.'] },
   { id: 'shonisaurus', name: 'Shonisaurus', say: 'SHOW-nee-SORE-us', means: 'Shoshone lizard', g: 'sea', from: 237, to: 227, place: 'Nevada, USA', size: 14, dim: 'long', mass: 'About 25 tonnes', diet: 'Fish, squid and reptiles', scene: 'deep', facts: [
     'It was a reptile the size of a whale, shaped like a dolphin, that lived in the Triassic.',
     'Dozens of them died in one place in Nevada. It may have been where they gathered to give birth.',
@@ -337,7 +358,8 @@ const CREATURES = [
     'You can still see its bones lying where they were found, next to a ghost town in Nevada.',
     'The story goes that Nevada miners used its backbones as dinner plates.',
     'Its distant ancestors walked on land before returning to the sea.',
-    'It breathed air, just like whales do today.'] },
+    'It breathed air, just like whales do today.',
+    'It hunted fish and squid-like animals with coiled shells. Its large cutting teeth suggest it took big prey too.'] },
   { id: 'basilosaurus', name: 'Basilosaurus', say: 'BASS-ill-oh-SORE-us', means: 'King lizard', g: 'sea', from: 41, to: 34, place: 'Egypt, USA and beyond', size: 18, dim: 'long', mass: 'About 15 tonnes', diet: 'Fish and smaller whales', scene: 'deep', facts: [
     'It’s a whale, but its name means “king lizard” because scientists first mistook it for a reptile.',
     'It still had tiny back legs, left over from when whales walked on land.',
@@ -346,7 +368,8 @@ const CREATURES = [
     'One was found with the bones of smaller whales in its stomach.',
     'It had pointed teeth in front for grabbing and saw-edged teeth behind for slicing.',
     'It couldn’t find its way with echoes like dolphins do. That skill came later.',
-    'It was long and thin for a whale, more like a sea serpent.'] },
+    'It was long and thin for a whale, more like a sea serpent.',
+    'It mainly hunted young Dorudon, a smaller kind of whale, and large fish.'] },
   { id: 'megalodon', name: 'Megalodon', say: 'MEG-a-loh-don', means: 'Big tooth', g: 'sea', from: 15, to: 3.6, place: 'Oceans worldwide', size: 16, dim: 'or more long', mass: 'Over 50 tonnes', diet: 'Whales and other big prey', scene: 'deep', facts: [
     'Its teeth could be 18 cm long, about the size of your hand.',
     'We’ve never found a whole skeleton. Shark skeletons are cartilage, which rarely turns to fossil.',
@@ -356,7 +379,8 @@ const CREATURES = [
     'Its bite was an estimated 6 to 10 times stronger than a great white shark’s.',
     'It shed thousands of teeth in its lifetime, which is why people still find them on beaches.',
     'It wasn’t the ancestor of the great white. They were more like distant cousins.',
-    'Fossil whale bones have been found with its bite marks on them.'] },
+    'Fossil whale bones have been found with its bite marks on them.',
+    'It hunted whales, seals and big fish. A 2025 study suggests it wasn’t picky and ate whatever was around.'] },
   { id: 'helicoprion', name: 'Helicoprion', say: 'HEL-ee-COP-ree-on', means: 'Spiral saw', g: 'sea', from: 290, to: 270, place: 'Oceans worldwide', size: 6, dim: 'long', mass: 'Unknown', diet: 'Soft squid-like animals', scene: 'sea', facts: [
     'It had a spiral of teeth in its lower jaw that looked just like a circular saw.',
     'For a century nobody knew where the spiral went. Drawings put it on the nose, back and even tail.',
@@ -365,16 +389,18 @@ const CREATURES = [
     'One scanned spiral had 117 teeth in it.',
     'Its closest living relatives are odd deep-sea fish called ratfish, not sharks.',
     'It seems to have had no teeth in its upper jaw at all.',
-    'Many of the best spirals were found in mines in Idaho.'] },
+    'Many of the best spirals were found in mines in Idaho.',
+    'It mostly hunted squid-like animals. Its saw may have pulled their soft bodies out of their shells.'] },
   { id: 'dunkleosteus', name: 'Dunkleosteus', say: 'dun-kul-OSS-tee-us', means: 'Dunkle’s bone', g: 'sea', from: 382, to: 358, place: 'North America, Europe, Morocco', size: 4, dim: 'long', mass: 'About 1 tonne', diet: 'Other armoured fish', scene: 'deep', facts: [
     'It had no real teeth. Its jaws were sharp blades of bone that sharpened themselves.',
     'Its head and shoulders were covered in thick bony armour, like a swimming tank.',
-    'It opened its mouth so fast that it sucked prey straight in.',
+    'It could open its mouth in a fiftieth of a second, which may have helped it grab prey.',
     'It used to be drawn at 8 metres or more. A 2023 study cut that to about 4 metres, but chunky.',
     'It’s the state fossil fish of Ohio.',
     'It’s named after David Dunkle, who looked after fossils at a museum in Cleveland.',
     'Usually only its armour is found. The softer back half rarely turned to fossil.',
-    'It died out over 120 million years before the first known dinosaurs.'] },
+    'It died out over 120 million years before the first known dinosaurs.',
+    'It mainly hunted other armoured fish. Bite marks suggest that sometimes included its own kind.'] },
   { id: 'tiktaalik', name: 'Tiktaalik', say: 'tik-TAH-lick', means: 'Large freshwater fish (Inuktitut)', g: 'sea', from: 376, to: 374, place: 'Arctic Canada', size: 2.5, dim: 'long', mass: 'Unknown', diet: 'Fish and small animals', scene: 'swamp', facts: [
     'It was a fish that could do a push-up. Its fins had wrist-like bones inside.',
     'It had a neck, so it could turn its head. No ordinary fish can do that.',
@@ -383,7 +409,8 @@ const CREATURES = [
     'It probably had both gills and lungs, so it could breathe in water and in air.',
     'Its eyes sat on top of its flat head, like a crocodile’s.',
     'It was found in 2004 on an icy island in the far north of Canada.',
-    'Back when it was alive, that frozen island was warm and close to the equator.'] },
+    'Back when it was alive, that frozen island was warm and close to the equator.',
+    'It probably hunted smaller fish, lying in wait for them in the shallows.'] },
   { id: 'eurypterus', name: 'Eurypterus', say: 'yoo-RIP-ter-us', means: 'Wide wing', g: 'bug', from: 432, to: 418, place: 'North America and Europe', size: .2, dim: 'long', mass: 'Unknown', diet: 'Worms and small animals', scene: 'reef', facts: [
     'This sea scorpion rowed through the water with a pair of paddle-shaped legs.',
     'It’s the state fossil of New York, which was a shallow, salty sea at the time.',
@@ -392,7 +419,8 @@ const CREATURES = [
     'The first one ever described, in 1818, was mistaken for a catfish.',
     'It had four eyes: two big ones and two tiny ones in the middle.',
     'Fossil tracks suggest some sea scorpions could crawl onto land for a while.',
-    'It pushed food into its mouth with small, spiny legs.'] },
+    'It pushed food into its mouth with small, spiny legs.',
+    'It probably hunted worms and other small creatures, raking them up from the sea floor.'] },
   { id: 'jaekelopterus', name: 'Jaekelopterus', say: 'YAY-kel-OP-ter-us', means: 'Jaekel’s wing', g: 'bug', from: 408, to: 393, place: 'Germany and Wyoming', size: 2.5, dim: 'long', mass: 'Unknown', diet: 'Fish and other sea scorpions', scene: 'sea', facts: [
     'This sea scorpion was longer than a tall person. Its claw alone was 46 cm.',
     'It’s one of the biggest arthropods that ever lived. That’s the group with insects, spiders and crabs.',
@@ -401,7 +429,8 @@ const CREATURES = [
     'It had sharp eyesight, and its eyes worked together to judge distance.',
     'To grow, it had to climb out of its own skin, like a crab does.',
     'It probably hunted early armoured fish.',
-    'It lived about 160 million years before the first known dinosaurs.'] },
+    'It lived about 160 million years before the first known dinosaurs.',
+    'Fish were probably its main prey, but it may have eaten smaller sea scorpions too, even its own kind.'] },
   { id: 'endoceras', name: 'Endoceras', say: 'en-DOSS-er-us', means: 'Inner horn', g: 'sea', from: 470, to: 445, place: 'North America and Europe', size: 5.5, dim: 'long', mass: 'Unknown', diet: 'Smaller sea animals', scene: 'reef', facts: [
     'Picture a squid living inside a giant ice-cream cone. The shell could be over 5 metres long.',
     'It was one of the biggest animals on Earth in its day, before fish got large.',
@@ -410,7 +439,8 @@ const CREATURES = [
     'The animal only lived in the front of its shell. The rest was empty rooms.',
     'A tube ran through the shell so it could pump water out and control its floating.',
     'One shell was reported to be 9 metres long, but nobody has been able to confirm it.',
-    'A shell that long was hard to turn, so it may have waited for food to come close.'] },
+    'A shell that long was hard to turn, so it may have waited for food to come close.',
+    'It probably hunted trilobites, sea scorpions and smaller shelled relatives of its own.'] },
   { id: 'trilobite', name: 'Trilobites', say: 'TRY-loh-bites', means: 'Three lobes', g: 'bug', from: 521, to: 252, place: 'Seas worldwide', size: .06, dim: 'long (most were 3 to 10 cm)', mass: 'A few grams', diet: 'Scraps, algae and small prey', scene: 'reef', facts: [
     'They lasted almost 270 million years, far longer than the big dinosaurs did.',
     'Their eyes had lenses made of calcite, the same mineral found in limestone.',
@@ -428,7 +458,8 @@ const CREATURES = [
     'It swam by rippling the flaps along its sides, like a stingray.',
     'It grabbed food with two spiny arms at the front of its head.',
     'A 2023 study found its arms were too weak to crack trilobites, so it probably chased soft prey.',
-    'Its name means “abnormal shrimp” because one of its arms looked like a shrimp with no head.'] },
+    'Its name means “abnormal shrimp” because one of its arms looked like a shrimp with no head.',
+    'It probably hunted soft, shrimp-like animals, chasing them through open water.'] },
   { id: 'opabinia', name: 'Opabinia', say: 'OH-pa-BIN-ee-a', means: 'Named after Opabin Pass', g: 'sea', from: 510, to: 505, place: 'Canada', size: .07, dim: 'long', mass: 'A few grams', diet: 'Small soft animals', scene: 'reef', facts: [
     'It had five eyes and a long nose like a vacuum hose with a claw on the end.',
     'When scientists first saw its reconstruction in 1972, the room burst out laughing.',
@@ -437,7 +468,8 @@ const CREATURES = [
     'Only a few dozen good fossils of it have been found.',
     'It was found high in the Canadian Rockies, in rocks that were once sea floor.',
     'It swam using flaps along its sides and had a tail shaped like a fan.',
-    'In 2022 scientists identified a close relative of it from Utah.'] },
+    'In 2022 scientists identified a close relative of it from Utah.',
+    'It probably hunted worms and other soft creatures, poking its trunk into the mud to find them.'] },
   { id: 'hallucigenia', name: 'Hallucigenia', say: 'huh-LOO-si-JEE-nee-a', means: 'Like a dream', g: 'sea', from: 518, to: 505, place: 'Canada and China', size: .03, dim: 'long', mass: 'Under a gram', diet: 'Possibly soft sea life', scene: 'reef', facts: [
     'It was so strange that scientists first drew it upside down and back to front.',
     'They thought its spines were legs. Those spines were really armour along its back.',
@@ -465,7 +497,8 @@ const CREATURES = [
     'It wasn’t a true dragonfly, but an earlier cousin.',
     'Its spiny legs worked like a basket to trap prey in the air.',
     'It couldn’t fold its wings over its back, so they always stuck out.',
-    'A later cousin called Meganeuropsis was even bigger, with wings about 71 cm across.'] },
+    'A later cousin called Meganeuropsis was even bigger, with wings about 71 cm across.',
+    'It mainly hunted other flying insects, catching them in mid-air as dragonflies do today.'] },
   { id: 'arthropleura', name: 'Arthropleura', say: 'ar-throw-PLOO-ra', means: 'Jointed ribs', g: 'bug', from: 346, to: 290, place: 'North America and Europe', size: 2.5, dim: 'long', mass: 'About 50 kg', diet: 'Probably dead plants', scene: 'swamp', facts: [
     'A millipede relative as long as a car is wide, and then some: about 2.5 metres.',
     'Its head was a mystery until 2024, when scans showed young ones had eyes on stalks.',
@@ -492,7 +525,8 @@ const CREATURES = [
     'A hell ant from Brazil, revealed in 2025, is 113 million years old. It’s the oldest ant known.',
     'Long hairs on its face probably worked as triggers, snapping its jaws shut when touched.',
     'One of its cousins may have had metal in its horn to make it tougher.',
-    'Hell ants left no living descendants. The whole group died out.'] },
+    'Hell ants left no living descendants. The whole group died out.',
+    'It hunted other insects. The hell ant caught in amber was gripping a baby relative of cockroaches.'] },
   { id: 'titanomyrma', name: 'Titanomyrma', say: 'tie-TAN-oh-MUR-ma', means: 'Titan ant', g: 'bug', from: 50, to: 47, place: 'Germany and Wyoming', size: .055, dim: 'long (queens)', mass: 'Unknown', diet: 'Unknown', scene: 'fern', facts: [
     'Queens of this ant were as big as a hummingbird, with wings about 15 cm across.',
     'It’s the largest ant ever discovered, alive or extinct.',
@@ -520,7 +554,8 @@ const CREATURES = [
     'It was one of the first land hunters with jagged teeth like steak knives.',
     'The bones holding up its sail could be over a metre tall.',
     'Some fossil sails show broken spines that healed.',
-    'Not all were big. The smallest kind was about 60 cm long.'] },
+    'Not all were big. The smallest kind was about 60 cm long.',
+    'It mainly hunted freshwater sharks and amphibians, including boomerang-headed Diplocaulus.'] },
   { id: 'diplocaulus', name: 'Diplocaulus', say: 'DIP-loh-KAW-lus', means: 'Double stalk', g: 'beast', from: 306, to: 255, place: 'North America and Morocco', size: 1, dim: 'long', mass: 'Unknown', diet: 'Fish and small animals', scene: 'reef', facts: [
     'This amphibian had a head shaped like a boomerang.',
     'Wind-tunnel tests suggest its head worked like an underwater wing, giving it quick lift.',
@@ -529,7 +564,8 @@ const CREATURES = [
     'Some were found curled up together in what look like burrows, waiting for the rain.',
     'Tooth marks on some fossils suggest Dimetrodon tried to pull them out of their burrows.',
     'Its eyes pointed upwards, so it could watch for food passing overhead.',
-    'Its legs were small and weak, so it probably spent most of its life in water.'] },
+    'Its legs were small and weak, so it probably spent most of its life in water.',
+    'It probably ate mostly insects and other small creatures near the river bed, plus the odd small fish.'] },
   { id: 'inostrancevia', name: 'Inostrancevia', say: 'in-oh-stran-SAY-vee-a', means: 'Named after Aleksandr Inostrantsev', g: 'beast', from: 259, to: 252, place: 'Russia and Southern Africa', size: 3, dim: 'long', mass: 'About 300 kg', diet: 'Meat', scene: 'desert', facts: [
     'It had sabre teeth over 200 million years before sabre-toothed cats.',
     'It was the size of a tiger and the top hunter just before the biggest extinction ever.',
@@ -538,7 +574,8 @@ const CREATURES = [
     'Its upper fangs grew to about 15 cm long.',
     'Its teeth kept being replaced throughout its life, unlike yours.',
     'The first ones were dug up beside a river in northern Russia in the 1890s.',
-    'Its whole family died out in the Great Dying.'] },
+    'Its whole family died out in the Great Dying.',
+    'It mainly hunted big plant-eaters, such as Scutosaurus, an armoured reptile that could weigh a tonne.'] },
   { id: 'lystrosaurus', name: 'Lystrosaurus', say: 'LIS-troh-SORE-us', means: 'Shovel lizard', g: 'beast', from: 255, to: 248, place: 'South Africa, India, Antarctica', size: 1, dim: 'long', mass: 'About 50 to 90 kg', diet: 'Plants', scene: 'desert', facts: [
     'It survived the Great Dying, when around 90% of ocean species vanished.',
     'Afterwards it was so common that it makes up most of the fossils in some rocks.',
@@ -556,7 +593,8 @@ const CREATURES = [
     'Its neck was about 3 metres long.',
     'Small fossils were thought to be babies. They turned out to be adults of a smaller species.',
     'Its nostrils were on top of its snout, handy for breathing at the surface.',
-    'It probably wasn’t a fast swimmer, so it may have snuck up on its food.'] },
+    'It probably wasn’t a fast swimmer, so it may have snuck up on its food.',
+    'It hunted fish and squid-like animals. Fish scales and tiny hooks from squid-like arms were found in its belly.'] },
   { id: 'titanoboa', name: 'Titanoboa', say: 'tie-TAN-oh-BOH-a', means: 'Titanic boa', g: 'beast', from: 60, to: 58, place: 'Colombia', size: 13, dim: 'long', vis: 6, mass: 'About 1.1 tonnes', diet: 'Probably mostly fish', scene: 'swamp', facts: [
     'This snake was as long as a bus and weighed as much as a small car.',
     'It was found in a coal mine, where its backbones were first labelled as crocodile.',
@@ -565,7 +603,8 @@ const CREATURES = [
     'It had no venom. It’s related to boas, which squeeze their prey.',
     'It shared its swamp with a turtle whose shell was over 1.5 metres long.',
     'Bones from around 28 of these snakes were found in the same mine.',
-    'In 2024 scientists described a rival from India, Vasuki, which may have been almost as long.'] },
+    'In 2024 scientists described a rival from India, Vasuki, which may have been almost as long.',
+    'It probably hunted big river fish, such as lungfish, and maybe small crocodile relatives.'] },
   { id: 'gastornis', name: 'Gastornis', say: 'gas-TOR-niss', means: 'Gaston’s bird', g: 'beast', from: 56, to: 45, place: 'Europe, Asia, North America', size: 2, dim: 'tall', vis: 1.7, mass: 'About 150 kg', diet: 'Plants, seeds and fruit', scene: 'fern', facts: [
     'With a beak like an axe, it was long thought to hunt tiny horses. It really ate plants.',
     'Chemistry in its bones gave away its diet: no signs of eating meat.',
@@ -610,7 +649,8 @@ const CREATURES = [
     'It had a short, stubby tail like a bobcat’s.',
     'It could open its jaws much wider than a lion can.',
     'It’s the state fossil of California.',
-    'Its front legs were hugely strong, so it could pin prey down before biting.'] },
+    'Its front legs were hugely strong, so it could pin prey down before biting.',
+    'It mainly hunted large plant-eaters, such as bison, camels, horses and young ground sloths.'] },
   { id: 'megaloceros', name: 'Giant deer', say: 'Megaloceros: MEG-a-LOSS-er-us', means: 'Great horn', g: 'beast', from: .4, to: .0077, place: 'Ireland to Siberia', size: 3, dim: 'long', vis: 2.8, mass: 'About 600 kg', diet: 'Grass and leaves', scene: 'ice', facts: [
     'Its antlers could spread 3.6 metres, wider than most rooms are tall.',
     'It grew those antlers from scratch every single year, then dropped them.',

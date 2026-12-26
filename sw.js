@@ -1,9 +1,9 @@
 // Stores the whole app on the phone so it works offline.
 // After changing any file, raise VERSION so phones fetch the new copy.
-const VERSION = 'deep-time-7';
+const VERSION = 'deep-time-8';
 // Pictures live in their own store, so a new version doesn't download them all again.
 const PICTURES = 'paleo-art';
-const FILES = ['./', 'index.html', 'style.css', 'data.js', 'art.js', 'paleo.js', 'fx.js', 'games.js', 'more.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'index.html', 'style.css', 'data.js', 'art.js', 'paleo.js', 'fx.js', 'games.js', 'chess.js', 'puzzles.js', 'more.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION)
