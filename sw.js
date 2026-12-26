@@ -1,6 +1,6 @@
 // Stores the whole app on the phone so it works offline.
 // After changing any file, raise VERSION so phones fetch the new copy.
-const VERSION = 'deep-time-3';
+const VERSION = 'deep-time-4';
 const FILES = ['./', 'index.html', 'style.css', 'data.js', 'art.js', 'games.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

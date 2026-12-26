@@ -23,7 +23,7 @@ function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); 
 // Words for ages and sizes -----------------------------------------------------------------
 const num = m => m >= 1 ? String(m) : Math.round(m * 1e6).toLocaleString('en');
 const agoOne = m => m >= 1 ? `${m} million years ago` : `${num(m)} years ago`;
-const ago = (a, b) => b >= 1 ? `${a} to ${b} million years ago` : a >= 1 ? `${a} million to ${num(b)} years ago` : `${num(a)} to ${num(b)} years ago`;
+const ago = (a, b) => !b ? `${a} million years ago to today` : b >= 1 ? `${a} to ${b} million years ago` : a >= 1 ? `${a} million to ${num(b)} years ago` : `${num(a)} to ${num(b)} years ago`;
 const metres = m => { const x = m >= 1 ? [m, 'm'] : m >= .01 ? [Math.round(m * 1000) / 10, 'cm'] : [Math.round(m * 1000), 'mm']; const inch = m * 39.37; return `${x[0]} ${x[1]} (${inch >= 24 ? Math.round(inch / 12) + ' ft' : (inch < 3 ? Math.round(inch * 10) / 10 : Math.round(inch)) + ' in'})`; };
 const periodOf = c => PERIODS.find(p => c.from <= p.from && c.from > p.to) || PERIODS[0];
 const spans = c => PERIODS.filter(p => c.from > p.to && c.to < p.from);
@@ -33,7 +33,7 @@ function strip(c) {
   const ps = spans(c), names = ps.length > 2 ? `${ps[0].name} to ${ps[ps.length - 1].name}` : ps.map(p => p.name).join(' and ');
   return stripHTML(ps, `<b>${names}</b>, ${ago(c.from, c.to)}`, `<u style="left:min(${(AGE - c.from) / AGE * 100}%, 100% - 5px);width:${(c.from - c.to) / AGE * 100}%"></u>`);
 }
-const ageDates = p => p.to ? ago(p.from, p.to) : `${p.from} million years ago to today`;
+const ageDates = p => ago(p.from, p.to);
 function stripHTML(ps, line, mark = '', cls = '') {
   return `<div class="when"><p>${line}</p><button class="time" aria-label="Timeline. Tap to see the name of each period."><span class="strip${cls}">${PERIODS.map(p => `<i class="${ps.includes(p) ? 'in' : ''}" style="flex:${p.from - p.to} 0 0;background:${p.color}"></i>`).join('')}${mark}</span></button><div class="ends"><span>539 million years ago</span><span>Today</span></div></div>`;
 }

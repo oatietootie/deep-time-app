@@ -121,6 +121,78 @@ const CREATURES = [
     'It had four fingers on each hand, but only three of them were any use.',
     'It’s the state fossil of New Mexico.'] },
 
+  { id: 'sacabambaspis', name: 'Sacabambaspis', say: 'SACK-a-bam-BASS-pis', means: 'Shield from Sacabamba', g: 'sea', from: 470, to: 453, place: 'Bolivia and beyond', size: .35, dim: 'long', mass: 'Unknown', diet: 'Probably tiny bits of food', scene: 'reef', facts: [
+    'Its eyes sat right at the front of its head, like the headlights on a car.',
+    'It had no jaws. It probably sucked in tiny bits of food.',
+    'It had no side fins, only a tail, so it was probably a wobbly swimmer.',
+    'Its head was protected by two bony shields, one on top and one underneath.',
+    'A goofy-looking model in a Finnish museum turned it into an internet star in 2023.',
+    'It’s named after Sacabamba, a village in Bolivia.',
+    'About 30 were found packed together. A storm may have flooded their sea with fresh water.',
+    'It’s one of the oldest fish known from whole bodies, not just scraps.'] },
+  { id: 'sealily', name: 'Sea lilies', say: 'Crinoids: CRY-noyds', means: 'Lily-like', g: 'sea', from: 480, to: 0, place: 'Seas worldwide', size: .5, dim: 'tall (some were far bigger)', vis: .46, mass: 'Unknown', diet: 'Tiny floating food', scene: 'reef', facts: [
+    'They look like flowers, but they’re animals. Their relatives include starfish and sea urchins.',
+    'They’re still around today. The ones with stems mostly live in the deep sea.',
+    'Some fossil ones had stems 20 metres long, about as tall as a six-storey building.',
+    'They use their feathery arms to pick tiny bits of food out of the water.',
+    'Their mouth is on top, in the middle of their arms, right next to their bottom.',
+    'Some living ones can drag themselves slowly along the sea floor.',
+    'Their stems are stacks of little discs. People have threaded the fossil ones into necklaces.',
+    'There were once so many that whole layers of limestone are made of their broken pieces.'] },
+  { id: 'entelognathus', name: 'Entelognathus', say: 'EN-tel-og-NAY-thus', means: 'Complete jaw', g: 'sea', from: 425, to: 423, place: 'Southern China', size: .2, dim: 'long', mass: 'Unknown', diet: 'Unknown', scene: 'reef', facts: [
+    'It’s one of the first animals with a face built a bit like yours, with cheekbones and proper jawbones.',
+    'It had jaws, but no teeth.',
+    'Its tiny eyes sat inside big bony goggles.',
+    'It was only about 20 cm long, roughly the length of a new pencil.',
+    'Its head and chest were covered in armour, but its tail was covered in scales.',
+    'Scientists announced it in 2013, and it changed the story of how faces began.',
+    'People used to think armoured fish were a dead end. This one hints that our jaws came from them.',
+    'It comes from Yunnan, a part of China that’s famous for very early fish.'] },
+  { id: 'guiyu', name: 'Guiyu', say: 'GWAY-yoo', means: 'Ghost fish', g: 'sea', from: 425, to: 423, place: 'Southern China', size: .3, dim: 'long (roughly)', mass: 'Unknown', diet: 'Probably small sea animals', scene: 'reef', facts: [
+    'It’s one of the oldest bony fish ever found nearly whole.',
+    'Its full name, Guiyu oneiros, mixes the Chinese for “ghost fish” with the Greek for “dream”.',
+    'You belong to the same huge group as it did: bony fish and everything that came from them.',
+    'It had sharp spines at the front of its fins.',
+    'Its body was covered in neat rows of small, bony scales.',
+    'It mixes features from different kinds of fish, so scientists still argue about where it fits.',
+    'It swam in the same sea as Entelognathus, the fish with one of the first faces.',
+    'It lived about 190 million years before the first known dinosaurs.'] },
+  { id: 'livyatan', name: 'Livyatan', say: 'liv-EYE-a-tan', means: 'Sea monster, in Hebrew', g: 'sea', from: 9.9, to: 8.9, place: 'Peru', size: 15, dim: 'long (roughly)', mass: 'Unknown, but huge', diet: 'Probably other whales', scene: 'deep', facts: [
+    'Its biggest teeth were over 36 cm long, longer than a school ruler.',
+    'It was a relative of sperm whales, but it probably hunted big prey instead of squid.',
+    'It had huge teeth in both jaws. Sperm whales today only show them in the bottom one.',
+    'Its full name honours Herman Melville, who wrote Moby-Dick.',
+    'Its head alone was about 3 metres long.',
+    'Megalodon lived at the same time, so the two giants may have competed for food.',
+    'It was found in a desert in Peru that used to be sea floor.',
+    'It was first called Leviathan, but an extinct elephant relative already had that name.'] },
+  { id: 'argentavis', name: 'Argentavis', say: 'AR-jen-TAY-viss', means: 'Bird of Argentina', g: 'beast', from: 9, to: 6, place: 'Argentina', size: 6.5, dim: 'wingspan (roughly)', vis: 6.5, mass: 'About 70 kg', diet: 'Meat, probably often from dead animals', scene: 'dusk', facts: [
+    'It’s one of the biggest flying birds ever, with wings wider than most cars are long.',
+    'It weighed about 70 kg, as much as a grown-up person.',
+    'It was too heavy to flap for long, so it soared on rising warm air.',
+    'Taking off was the hard part. It may have had to run downhill or jump from somewhere high.',
+    'Scientists think it could glide at around 67 km/h.',
+    'It was nearly five times as heavy as the biggest condors alive today.',
+    'It came from an extinct family of giant birds that looked a lot like condors.',
+    'It was so big that it may have scared other hunters away from their meals.'] },
+  { id: 'thylacosmilus', name: 'Thylacosmilus', say: 'THIGH-la-koh-SMILE-us', means: 'Pouched sabre', g: 'beast', from: 9, to: 3, place: 'Argentina', size: 1.5, dim: 'long (roughly)', mass: '80 to 120 kg', diet: 'Meat', scene: 'plain', facts: [
+    'It looked like a sabre-toothed cat, but it was closer to kangaroos and koalas.',
+    'Its sabre teeth never stopped growing.',
+    'Its bite was weaker than a house cat’s. It used its strong neck to drive its teeth in.',
+    'Its chin had two long flaps of bone that covered its sabres like a sheath.',
+    'It had no front teeth at the top, which is very odd for a meat eater.',
+    'A 2020 study suggests it may have eaten the soft insides of animals that were already dead.',
+    'The roots of its sabres were so long that they reached back past its eyes.',
+    'It was about the size of a jaguar.'] },
+  { id: 'australopithecus', name: 'Australo\u00adpithecus', say: 'oss-TRAL-oh-PITH-e-kus', means: 'Southern ape', g: 'beast', from: 4.2, to: 2, place: 'East and southern Africa', size: 1.3, dim: 'tall (roughly)', vis: .7, mass: '25 to 45 kg', diet: 'Mostly plants', scene: 'plain', facts: [
+    'It walked on two legs like us, but its brain was only about a third as big as ours.',
+    'The most famous one is Lucy. She’s named after a Beatles song.',
+    'Lucy was only about 1 metre tall, the height of a small child.',
+    'Its long arms and curved fingers suggest it still climbed trees.',
+    'Ancient footprints in Tanzania were probably made by its kind, walking side by side.',
+    'Males were much bigger than females.',
+    'Lucy lived about 3.2 million years ago in what is now Ethiopia.',
+    'About 40% of Lucy’s skeleton was found, which is a lot for something so old.'] },
   { id: 'mosasaurus', name: 'Mosasaurus', say: 'MOH-za-SORE-us', means: 'Meuse river lizard', g: 'sea', from: 82, to: 66, place: 'Oceans worldwide', size: 12, dim: 'long', mass: 'About 10 tonnes', diet: 'Almost anything', scene: 'deep', facts: [
     'It wasn’t a dinosaur. Its closest living relatives are lizards and snakes.',
     'It had a second set of teeth on the roof of its mouth to stop prey wriggling free.',
@@ -470,7 +542,7 @@ const CREATURES = [
     'A baby mammoth called Lyuba was found so well preserved that she still had milk in her belly.'] }
 ];
 // What kind of animal each one was, for the detail page
-const KINDS = { mosasaurus: 'Sea lizard', archelon: 'Sea turtle', elasmosaurus: 'Plesiosaur, a sea reptile', deinosuchus: 'Crocodile relative', quetzalcoatlus: 'Pterosaur, a flying reptile', shonisaurus: 'Ichthyosaur, a sea reptile', basilosaurus: 'Early whale', megalodon: 'Shark', helicoprion: 'Shark-like fish', dunkleosteus: 'Armoured fish', tiktaalik: 'Fish with limb-like fins', eurypterus: 'Sea scorpion', jaekelopterus: 'Sea scorpion', endoceras: 'Shelled squid relative', trilobite: 'Sea arthropod', anomalocaris: 'Early arthropod relative', opabinia: 'Early arthropod relative', hallucigenia: 'Velvet worm relative', tullimonstrum: 'Nobody knows', meganeura: 'Dragonfly-like insect', arthropleura: 'Millipede relative', palaeodictyoptera: 'Insects', haidomyrmex: 'Ant', titanomyrma: 'Ant', pseudopulex: 'Flea-like insect', dimetrodon: 'Early mammal relative', diplocaulus: 'Amphibian-like swimmer', inostrancevia: 'Early mammal relative', lystrosaurus: 'Early mammal relative', tanystropheus: 'Long-necked reptile', titanoboa: 'Snake', gastornis: 'Flightless bird', paraceratherium: 'Hornless rhino relative', megatherium: 'Giant ground sloth', glyptodon: 'Giant armadillo', smilodon: 'Sabre-toothed cat', megaloceros: 'Deer', mammoth: 'Elephant relative' };
+const KINDS = { sacabambaspis: 'Jawless fish', sealily: 'Starfish relative', entelognathus: 'Armoured fish', guiyu: 'Early bony fish', livyatan: 'Hunting whale', argentavis: 'Giant bird', thylacosmilus: 'Pouched mammal relative', australopithecus: 'Early human relative', mosasaurus: 'Sea lizard', archelon: 'Sea turtle', elasmosaurus: 'Plesiosaur, a sea reptile', deinosuchus: 'Crocodile relative', quetzalcoatlus: 'Pterosaur, a flying reptile', shonisaurus: 'Ichthyosaur, a sea reptile', basilosaurus: 'Early whale', megalodon: 'Shark', helicoprion: 'Shark-like fish', dunkleosteus: 'Armoured fish', tiktaalik: 'Fish with limb-like fins', eurypterus: 'Sea scorpion', jaekelopterus: 'Sea scorpion', endoceras: 'Shelled squid relative', trilobite: 'Sea arthropod', anomalocaris: 'Early arthropod relative', opabinia: 'Early arthropod relative', hallucigenia: 'Velvet worm relative', tullimonstrum: 'Nobody knows', meganeura: 'Dragonfly-like insect', arthropleura: 'Millipede relative', palaeodictyoptera: 'Insects', haidomyrmex: 'Ant', titanomyrma: 'Ant', pseudopulex: 'Flea-like insect', dimetrodon: 'Early mammal relative', diplocaulus: 'Amphibian-like swimmer', inostrancevia: 'Early mammal relative', lystrosaurus: 'Early mammal relative', tanystropheus: 'Long-necked reptile', titanoboa: 'Snake', gastornis: 'Flightless bird', paraceratherium: 'Hornless rhino relative', megatherium: 'Giant ground sloth', glyptodon: 'Giant armadillo', smilodon: 'Sabre-toothed cat', megaloceros: 'Deer', mammoth: 'Elephant relative' };
 const byId = Object.fromEntries(CREATURES.map(c => [c.id, c]));
 
 // Time periods feed. stars = animals we have drawings of, most famous first. also = other well-known ones.
@@ -490,8 +562,8 @@ const AGES = {
     'Animals started burrowing into the sea floor, and changed it for good.',
     'Some Cambrian fossils are so detailed that you can still see guts and gills.',
     'There were no forests, no flowers and not a single animal with legs and a backbone.'] },
-  Ordovician: { weather: 'Warm, then a sudden ice age', map: 'Shallow seas over much of the land', plants: 'Tiny, moss-like ones', end: 'A mass extinction', stars: ['endoceras', 'trilobite'],
-    also: [['Isotelus', 'one of the biggest trilobites, about 70 cm long'], ['Sacabambaspis', 'an armoured fish with no jaws and eyes right at the front'], ['Sea lilies', 'relatives of starfish that looked like flowers on stalks'], ['Conodonts', 'eel-like swimmers known mostly from their tiny teeth']], facts: [
+  Ordovician: { weather: 'Warm, then a sudden ice age', map: 'Shallow seas over much of the land', plants: 'Tiny, moss-like ones', end: 'A mass extinction', stars: ['sacabambaspis', 'endoceras', 'sealily', 'trilobite'],
+    also: [['Isotelus', 'one of the biggest trilobites, about 70 cm long'], ['Conodonts', 'eel-like swimmers known mostly from their tiny teeth']], facts: [
     'The top of Mount Everest is made of sea floor from this period, with sea creature fossils in it.',
     'It ended with a disaster that wiped out about 85% of sea species.',
     'A giant sheet of ice covered what is now the Sahara Desert.',
@@ -504,8 +576,8 @@ const AGES = {
     'Some fish wore bony armour but still had no jaws.',
     'Most of the southern lands were joined into one giant continent called Gondwana.',
     'Corals and sponges teamed up to build some of the first big animal reefs.'] },
-  Silurian: { weather: 'Warming up after an ice age', map: 'Rising seas, big coral reefs', plants: 'The first with stems', end: 'Several smaller sea extinctions', stars: ['eurypterus', 'trilobite'],
-    also: [['Pterygotus', 'a sea scorpion longer than a grown-up is tall'], ['Entelognathus', 'an armoured fish with one of the first modern-looking jaws'], ['Guiyu', 'one of the oldest bony fish, named “ghost fish”'], ['Sea lilies', 'flower-shaped animals that covered the sea floor']], facts: [
+  Silurian: { weather: 'Warming up after an ice age', map: 'Rising seas, big coral reefs', plants: 'The first with stems', end: 'Several smaller sea extinctions', stars: ['eurypterus', 'entelognathus', 'guiyu', 'sealily', 'trilobite'],
+    also: [['Pterygotus', 'a sea scorpion longer than a grown-up is tall'], ['Cooksonia', 'not an animal, but one of the first plants with a stem']], facts: [
     'The first plants with proper stems stood just a few centimetres tall.',
     'The oldest known wildfires burned in this period, about 430 million years ago.',
     'Niagara Falls tumbles over a hard ledge of rock made in a Silurian sea.',
@@ -616,8 +688,8 @@ const AGES = {
     'Baltic amber comes from this time. It’s tree sap with insects trapped inside.',
     'South America’s rainforest became the thick, dark kind we know after the asteroid hit.',
     'Its name means something like “born long ago”.'] },
-  Neogene: { weather: 'Getting cooler and drier', map: 'Almost like today’s', plants: 'Spreading grasslands', end: 'The Ice Age began', stars: ['megalodon', 'megatherium'],
-    also: [['Australopithecus', 'an upright-walking relative of ours. “Lucy” was one'], ['Livyatan', 'a hunting whale with teeth over 30 cm long'], ['Argentavis', 'a giant bird with wings about 6 metres across'], ['Thylacosmilus', 'a sabre-toothed hunter related to marsupials']], facts: [
+  Neogene: { weather: 'Getting cooler and drier', map: 'Almost like today’s', plants: 'Spreading grasslands', end: 'The Ice Age began', stars: ['megalodon', 'australopithecus', 'livyatan', 'thylacosmilus', 'argentavis', 'megatherium'],
+    also: [['Deinotherium', 'a huge elephant relative with tusks that curved down from its chin'], ['Kelenken', 'a terror bird with one of the biggest skulls of any bird'], ['Platybelodon', 'an elephant relative with a lower jaw like a shovel']], facts: [
     'The Mediterranean Sea almost completely dried up about 6 million years ago.',
     'Later the Atlantic broke through and refilled it, possibly in one enormous flood.',
     'Our family split from the ancestors of chimpanzees, roughly 6 to 7 million years ago.',
