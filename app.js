@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 // State ---------------------------------------------------------------------------------
 // In the iPhone app the state is handed in by Swift and saved to UserDefaults; in a browser it's localStorage.
 const KEY = 'deeptime.v1';
-const state = { saved: [], met: {}, seen: {}, best: {}, plays: {}, days: {}, sound: false };
+const state = { saved: [], met: {}, seen: {}, best: {}, plays: {}, hist: {}, days: {}, sound: false };
 try { Object.assign(state, JSON.parse(window.NATIVE_STATE || localStorage.getItem(KEY) || '{}')); } catch (e) { /* start fresh */ }
 const native = (name, body) => { const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[name]; if (h) { h.postMessage(body); return true; } return false; };
 let saveTimer;
@@ -91,14 +91,14 @@ function nextAge() {
   return { type: 'age', c: p, i: ageFacts[p.id].shift(), pet: byId[pickOne(p.stars)] };
 }
 
-const rail = on => `<div class="rail"><button class="save${on ? ' saved' : ''}" aria-pressed="${on}"><svg viewBox="0 0 24 24">${BONE}</svg><span>${on ? 'Saved' : 'Save'}</span></button><button class="more"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>More</button></div>`;
+const rail = (k, on = state.saved.includes(k)) => `<div class="rail"><button class="save${on ? ' saved' : ''}" data-fact="${k}" aria-pressed="${on}"><svg viewBox="0 0 24 24">${BONE}</svg><span>${on ? 'Saved' : 'Save'}</span></button><button class="more"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>More</button></div>`;
 function animalHTML(d, n) {
   const { c, i } = d;
-  return `${sceneSVG(c.id, c.scene, n * 13 + c.id.length)}<div class="info"><div><h2>${c.name}</h2><p class="say">${c.say}</p></div><p class="fact">${c.facts[i]}</p>${strip(c)}</div>${rail(state.saved.includes(key(c, i)))}`;
+  return `${sceneSVG(c.id, c.scene, n * 13 + c.id.length)}<div class="info"><div><h2>${c.name}</h2><p class="say">${c.say}</p></div><p class="fact">${c.facts[i]}</p>${strip(c)}</div>${rail(key(c, i))}`;
 }
 function ageHTML(d, n) {
   const { c, i, pet } = d;
-  return `${sceneSVG(pet.id, pet.scene, n * 17 + pet.id.length)}<div class="info"><div><h2 class="age" style="--c:${c.color}">${c.name}</h2><p class="say">${ageDates(c)}</p></div><p class="fact">${c.facts[i]}</p>${stripHTML([c], `Pictured: <b>${pet.name}</b>`, '', ' solo')}</div>${rail(state.saved.includes(key(c, i)))}`;
+  return `${sceneSVG(pet.id, pet.scene, n * 17 + pet.id.length)}<div class="info"><div><h2 class="age" style="--c:${c.color}">${c.name}</h2><p class="say">${ageDates(c)}</p></div><p class="fact">${c.facts[i]}</p>${stripHTML([c], `Pictured: <b>${pet.name}</b>`, '', ' solo')}</div>${rail(key(c, i))}`;
 }
 const flat = html => `<div class="in">${html}</div>`;
 const faces = (p, max) => `<div class="faces">${p.stars.slice(0, max).map(id => `<button data-id="${id}">${art(id)}${byId[id].name}</button>`).join('')}</div>`;
@@ -118,13 +118,13 @@ function fill(F, el) {
   const n = +el.dataset.n, d = F.cards[n];
   if (d.type === 'animal' || d.type === 'age') {
     el.innerHTML = d.type === 'age' ? ageHTML(d, n) : animalHTML(d, n);
-    el.querySelector('.save').onclick = () => toggleSave(el, d);
+    el.querySelector('.save').onclick = () => toggleSave(key(d.c, d.i));
     el.querySelector('.more').onclick = () => openAny(d.c.id);
     return;
   }
   el.classList.add('flat'); el.style.setProperty('--c', flatColor(d)); el.innerHTML = specialHTML(d);
   // One tap answers a question card; scrolling away and back keeps the answer.
-  const ask = (buttons, right, done) => { if (d.a != null) done(d.a); buttons.forEach((b, i) => b.onclick = () => { if (d.a != null) return; d.a = i; haptic(i === right ? 'success' : 'error'); done(i); }); };
+  const ask = (buttons, right, done) => { if (d.a != null) done(d.a); buttons.forEach((b, i) => b.onclick = () => { if (d.a != null) return; d.a = i; haptic(i === right ? 'success' : 'error'); beep(i === right ? 659 : 160, .12); done(i); if (i === right) FX.good(); else FX.bad(el.querySelector('.in')); FX.hop(el.querySelector('.pick.yes .art, .hero')); }); };
   const mark = (bs, right, i) => { bs[right].classList.add('yes'); if (i !== right) bs[i].classList.add('no'); };
   const say = t => { el.querySelector('.note').textContent = t; };
   if (d.type === 'quiz') { const first = d.pair[0].from > d.pair[1].from ? 0 : 1, gap = Math.abs(d.pair[0].from - d.pair[1].from); ask($$(el, '.pick'), first, i => { revealPicks(el, d.pair); say(`${i === first ? 'Yes!' : 'Not this time.'} ${d.pair[first].name} came about ${Math.round(gap)} million years earlier.`); }); }
@@ -133,10 +133,12 @@ function fill(F, el) {
   if (d.type === 'stars') $$(el, '[data-id]').forEach(b => b.onclick = () => openSheet(b.dataset.id));
   if (d.type === 'pause') el.querySelector('.big').onclick = () => openGame(d.g.id);
 }
-function toggleSave(el, d, only) {
-  const k = key(d.c, d.i), at = state.saved.indexOf(k); if (at >= 0 && only) return;
-  at >= 0 ? state.saved.splice(at, 1) : state.saved.unshift(k); save(); haptic('light');
-  const b = el.querySelector('.save'), on = at < 0; b.classList.toggle('saved', on); b.setAttribute('aria-pressed', on); b.lastChild.textContent = on ? 'Saved' : 'Save';
+// The same fact can be on a card and on its More page, so every button for it changes together.
+function toggleSave(k, only) {
+  const at = state.saved.indexOf(k), on = at < 0; if (!on && only) return;
+  on ? state.saved.unshift(k) : state.saved.splice(at, 1); save(); haptic('light'); beep(on ? 587 : 392, .08);
+  $$(document, `[data-fact="${k}"]`).forEach(b => { b.classList.toggle('saved', on); b.setAttribute('aria-pressed', on); if (b.matches('.save')) b.lastChild.textContent = on ? 'Saved' : 'Save'; FX.pop(b.querySelector('svg')); });
+  if (on && !only) FX.burst({ n: 8, colors: ['#f05a3c', '#fbf3df'], far: 52 });
 }
 
 function addCards(F, n) { for (let i = 0; i < n; i++) { F.cards.push(F.next()); const s = document.createElement('article'); s.className = 'card'; s.dataset.n = F.cards.length - 1; F.el.append(s); } }
@@ -148,9 +150,11 @@ function settle(F) {
   if (n !== F.at) { closeEra(); F.at = n; }
   if (live) count(F.cards[n]);
 }
+let shown = 0;
 function count(d) {
   if (d.counted) return; d.counted = 1; if (d.type !== 'animal' && d.type !== 'age') return;
   const k = key(d.c, d.i); state.seen[k] = (state.seen[k] || 0) + 1; save(); if (d.type === 'age') return;
+  if (!state.hint && ++shown === 3) { state.hint = 1; toast('Tap the animals, they react'); }
   const isNew = !state.met[d.c.id]; state.met[d.c.id] = (state.met[d.c.id] || 0) + 1;
   const met = CREATURES.filter(c => state.met[c.id]).length; if (isNew && (met === 1 || met % 10 === 0)) toast(met === 1 ? 'First animal in your collection' : `You’ve now met ${met} animals`);
 }
@@ -170,7 +174,7 @@ Object.values(FEEDS).forEach(F => {
   F.el.addEventListener('click', e => {
     const el = e.target.closest('.card'), now = Date.now(); if (!el || e.target.closest('button, .era')) return;
     const d = F.cards[+el.dataset.n];
-    if (now - lastTap < 320 && (d.type === 'animal' || d.type === 'age')) { toggleSave(el, d, true); const r = el.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', `<svg class="pop" viewBox="0 0 24 24" style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px">${BONE}</svg>`); const p = el.lastChild; setTimeout(() => p.remove(), 800); lastTap = 0; } else lastTap = now;
+    if (now - lastTap < 320 && (d.type === 'animal' || d.type === 'age')) { toggleSave(key(d.c, d.i), true); const r = el.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', `<svg class="pop" viewBox="0 0 24 24" style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px">${BONE}</svg>`); const p = el.lastChild; setTimeout(() => p.remove(), 800); lastTap = 0; } else { lastTap = now; const g = el.querySelector('.scene .swim, .scene .breathe'), r = el.getBoundingClientRect(); if (g && e.clientY - r.top < r.height * .55) { FX.animal(g); beep(Math.max(70, 520 / Math.sqrt(1 + (d.pet || d.c).size * 3)), .22); } }
   });
 });
 addEventListener('keydown', e => {
@@ -198,6 +202,8 @@ function renderTop() {
 // Detail sheet ------------------------------------------------------------------------------
 const HUMAN = 'M50 0a11 11 0 1 1 0 22a11 11 0 1 1 0-22ZM36 26H64Q74 27 75 38L79 84Q79 90 74 90T68 85L64 52V108L66 190Q66 200 58 200T50 192V118L50 192Q50 200 42 200T34 190L36 108V52L32 85Q31 90 26 90T21 84L25 38Q26 27 36 26Z';
 const HAND = 'M26 198V150Q8 128 4 104Q2 94 10 93T22 104L32 118V34Q32 24 40 24T48 34V92L50 12Q50 2 58 2T66 12L68 92L74 20Q75 11 83 12T90 22L88 98L98 48Q100 40 107 42T112 52L104 126Q100 146 90 156V198Z';
+const factList = c => `<ul class="facts">${c.facts.map((f, i) => { const k = key(c, i), on = state.saved.includes(k); return `<li>${f}<button class="keep${on ? ' saved' : ''}" data-fact="${k}" aria-pressed="${on}" aria-label="Save this fact"><svg viewBox="0 0 24 24">${BONE}</svg></button></li>`; }).join('')}</ul>`;
+$('sheet').addEventListener('click', e => { const b = e.target.closest('.keep'), a = e.target.closest('.head .art'); if (b) toggleSave(b.dataset.fact); else if (a) { FX.hop(a); FX.burst({ n: 8, colors: ['#17130f', '#fbf3df'], far: 60 }); } });
 const openAny = id => ageById[id] ? openAge(id) : openSheet(id);
 function closeSheet() { $('sheet').hidden = true; $('sheet').innerHTML = ''; if (!$('collection').hidden) renderCollection(); }
 const sheetX = '<button class="x" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button>';
@@ -205,7 +211,7 @@ function openAge(id, top = 0) {
   const p = ageById[id], box = $('sheet'); box.style.setProperty('--c', p.color); box.hidden = false;
   box.innerHTML = `<div class="head">${sheetX}<div style="padding-right:52px"><h1>${p.name}</h1><p>${ageDates(p)}</p></div>${art(p.stars[0])}</div>
   <div class="body">${stripHTML([p], p.note, '', ' solo')}<dl class="stats">${[['Lasted', `${Math.round((p.from - p.to) * 10) / 10} million years${p.to ? '' : ' so far'}`], ['Weather', p.weather], ['The map', p.map], ['Plants', p.plants], ['Ended with', p.end]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
-  <section><h2>Most famous animals</h2>${faces(p)}${alsoList(p)}</section><section><h2>Good to know</h2><ul class="facts">${p.facts.map(f => `<li>${f}</li>`).join('')}</ul></section></div>`;
+  <section><h2>Most famous animals</h2>${faces(p)}${alsoList(p)}</section><section><h2>Good to know</h2>${factList(p)}</section></div>`;
   box.scrollTop = top; box.querySelector('.x').onclick = closeSheet;
   $$(box, '.faces button').forEach(b => b.onclick = () => { const at = box.scrollTop; openSheet(b.dataset.id, () => openAge(id, at)); });
 }
@@ -213,7 +219,7 @@ function openSheet(id, back) {
   const c = byId[id], p = periodOf(c), box = $('sheet'); box.style.setProperty('--c', p.color); box.hidden = false; box.scrollTop = 0;
   box.innerHTML = `<div class="head">${sheetX}<div style="padding-right:52px"><h1>${c.name}</h1><p>${c.say}</p></div>${art(c.id)}</div>
   <div class="body">${strip(c)}<dl class="stats">${[['Name means', c.means], ['Size', `${metres(c.size)} ${c.dim}`], ['Weight', c.mass], ['Ate', c.diet], ['Found in', c.place], ['Kind', KINDS[c.id] || 'Dinosaur']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
-  <section><h2>Next to you</h2><div class="scale"></div></section><section><h2>Good to know</h2><ul class="facts">${c.facts.map(f => `<li>${f}</li>`).join('')}</ul></section></div>`;
+  <section><h2>Next to you</h2><div class="scale"></div></section><section><h2>Good to know</h2>${factList(c)}</section></div>`;
   box.querySelector('.x').onclick = back || closeSheet;
   const hero = box.querySelector('.head .art'), bb = hero.getBBox(); hero.setAttribute('viewBox', `-6 ${bb.y - 4} 412 ${bb.height + 8}`);
   const w = c.vis || c.size, h = w * bb.height / bb.width, tiny = Math.max(w, h) < .7;
@@ -239,9 +245,10 @@ function renderGames() {
 // Collection -------------------------------------------------------------------------------------
 function renderCollection() {
   const met = CREATURES.filter(c => state.met[c.id]).length, saved = state.saved.map(k => { const [id, i] = k.split(':'); const c = byId[id] || ageById[id]; return c && c.facts[i] ? { c, f: c.facts[i] } : null; }).filter(Boolean);
-  $('collection').innerHTML = `<h1>Collection</h1><p class="lead">You’ve met ${met} of ${CREATURES.length} animals.</p><div class="meter"><i style="width:${met / CREATURES.length * 100}%"></i></div>
-  <h2>Saved facts</h2>${saved.length ? `<div class="savedlist">${saved.map(s => `<button data-id="${s.c.id}">${art(s.c.stars ? s.c.stars[0] : s.c.id)}<span><b>${s.c.name}</b>${s.f}</span></button>`).join('')}</div>` : '<p class="empty">Double-tap a card in the feed, or tap the bone, to keep a fact here.</p>'}
-  ${Object.entries(GROUPS).map(([g, name]) => `<h2>${name}</h2><div class="grid zoo">${CREATURES.filter(c => c.g === g).sort((a, b) => b.from - a.from).map(c => state.met[c.id] ? `<button class="met" data-id="${c.id}" style="--c:${periodOf(c).color}">${art(c.id)}${c.name}</button>` : `<button data-id="" aria-label="Not met yet">${art(c.id, 'sil')}<span style="color:var(--dim)">Not met yet</span></button>`).join('')}</div>`).join('')}`;
+  const seen = c => c.facts.filter((f, i) => state.seen[key(c, i)]).length, all = [...CREATURES, ...PERIODS], sum = f => all.reduce((n, c) => n + f(c), 0);
+  $('collection').innerHTML = `<h1>Collection</h1><p class="lead">You’ve met ${met} of ${CREATURES.length} animals and seen ${sum(seen)} of ${sum(c => c.facts.length)} facts.</p><div class="meter"><i style="width:${met / CREATURES.length * 100}%"></i></div>
+  <h2>Saved facts</h2>${saved.length ? `<div class="savedlist">${saved.map(s => `<button data-id="${s.c.id}">${art(s.c.stars ? s.c.stars[0] : s.c.id)}<span><b>${s.c.name}</b>${s.f}</span></button>`).join('')}</div>` : '<p class="empty">Double-tap a card in the feed, or tap a bone, to keep a fact here.</p>'}
+  ${Object.entries(GROUPS).map(([g, name]) => `<h2>${name}</h2><div class="grid zoo">${CREATURES.filter(c => c.g === g).sort((a, b) => b.from - a.from).map(c => state.met[c.id] ? `<button class="met" data-id="${c.id}" style="--c:${periodOf(c).color}">${art(c.id)}${c.name}<small>${seen(c)} of ${c.facts.length} facts</small></button>` : `<button data-id="" aria-label="Not met yet">${art(c.id, 'sil')}<span style="color:var(--dim)">Not met yet</span></button>`).join('')}</div>`).join('')}`;
   $$($('collection'), '[data-id]').forEach(b => b.onclick = () => b.dataset.id ? openAny(b.dataset.id) : toast('Keep scrolling to find this one'));
 }
 
