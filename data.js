@@ -229,6 +229,96 @@ const CREATURES = [
     'It had two mystery holes at the end of its snout. Nobody knows what they were for.',
     'It died out several million years before T. rex appeared.',
     'Its back was covered in thick, lumpy plates of bone.'] },
+  { id: 'allosaurus', name: 'Allosaurus', say: 'AL-oh-SORE-us', means: 'Different lizard', g: 'dino', from: 155, to: 145, place: 'USA and Portugal', size: 8.5, dim: 'long', mass: 'About 2 tonnes', diet: 'Meat', scene: 'fern', facts: [
+    'It was one of the top hunters of the Jurassic, about 80 million years before T. rex.',
+    'One famous skeleton, nicknamed Big Al, has 19 broken or infected bones.',
+    'It had three big hooked claws on each hand.',
+    'Two short horns stuck up in front of its eyes, possibly for showing off or shading them.',
+    'A single quarry in Utah has given up the bones of more than 40 of them.',
+    'Its bite was weak for its size. One idea is that it slammed its upper jaw down like a hatchet.',
+    'A hole in one tail bone matches a Stegosaurus spike, so its dinner fought back.',
+    'It’s the state fossil of Utah.'] },
+  { id: 'suchomimus', name: 'Suchomimus', say: 'SOO-koh-MIME-us', means: 'Crocodile mimic', g: 'dino', from: 121, to: 113, place: 'Niger', size: 10.5, dim: 'long', mass: 'About 2.5 to 4 tonnes', diet: 'Fish and meat', scene: 'swamp', facts: [
+    'Its long, narrow snout looks so much like a crocodile’s that it was named after one.',
+    'It had more than 100 teeth, shaped like cones for holding slippery fish.',
+    'The first piece found was a huge thumb claw, about 30 cm long.',
+    'It was found in the Sahara, which was green and full of rivers back then.',
+    'It shared those rivers with Sarcosuchus, a crocodile relative longer than a car.',
+    'It was a cousin of Spinosaurus, but with a much lower ridge on its back.',
+    'Its bones were less dense than those of Spinosaurus, so it probably waded instead of diving.',
+    'The tip of its snout was wider than the part behind it, a handy shape for grabbing fish.'] },
+  { id: 'deinocheirus', name: 'Deinocheirus', say: 'DINE-oh-KYE-rus', means: 'Terrible hand', g: 'dino', from: 71, to: 69, place: 'Mongolia', size: 11, dim: 'long', mass: 'About 6 tonnes', diet: 'Plants and fish', scene: 'swamp', facts: [
+    'For almost 50 years, nearly all anyone had was a pair of giant arms. The rest was a mystery.',
+    'Its arms were about 2.4 metres long, longer than a grown-up is tall.',
+    'It had a tall hump or sail on its back, a wide beak like a duck’s and no teeth.',
+    'One had more than 1,000 stones in its belly, which helped grind up plants.',
+    'Fish scales and bones were found in its belly too, so it ate more than plants.',
+    'Poachers stole a skull and feet from one skeleton. They were later tracked down and sent home to Mongolia.',
+    'Its toe bones had blunt tips, which may have stopped it sinking into soft, wet ground.',
+    'Its tail ended in joined-up bones like a bird’s, so it may have carried a fan of feathers.'] },
+  { id: 'acrocanthosaurus', name: 'Acrocantho\u00adsaurus', say: 'AK-roh-KAN-thoh-SORE-us', means: 'High-spined lizard', g: 'dino', from: 113, to: 110, place: 'USA', size: 11.5, dim: 'long', mass: 'About 5 to 6 tonnes', diet: 'Meat', scene: 'plain', facts: [
+    'Tall spines ran along its neck, back and tail, holding up a thick ridge.',
+    'Some of those spines were more than 2.5 times as tall as the backbones they grew from.',
+    'Big three-toed footprints in Texas may be its tracks.',
+    'Its arms couldn’t reach far forward, so it probably caught prey with its mouth first.',
+    'It was a top hunter in North America long before T. rex.',
+    'Scans of its skull suggest it had a very good sense of smell.',
+    'It was a cousin of Giganotosaurus, not of T. rex.',
+    'Its best-known fossils come from Oklahoma and Texas, but similar teeth turn up as far away as Maryland.'] },
+  { id: 'giganotosaurus', name: 'Giganotosaurus', say: 'JIG-an-OH-toe-SORE-us', means: 'Giant southern lizard', g: 'dino', from: 99, to: 97, place: 'Argentina', size: 12.5, dim: 'long', mass: 'About 6 to 8 tonnes', diet: 'Meat', scene: 'desert', facts: [
+    'It was about as long as T. rex, but not as heavily built.',
+    'A fossil hunter called Rubén Carolini found it in 1993 while driving a dune buggy.',
+    'Its name isn’t “gigantosaurus”. The “noto” part means southern.',
+    'Its teeth were thin blades made for slicing, not for crushing bone like T. rex’s.',
+    'It lived about 30 million years before T. rex, on a different continent.',
+    'Its skull was more than 1.5 metres long.',
+    'It shared its land with huge long-necked dinosaurs, which it may have hunted.',
+    'A second jaw bone suggests that some grew even bigger than the first one found.'] },
+  { id: 'edmontosaurus', name: 'Edmontosaurus', say: 'ed-MON-toh-SORE-us', means: 'Lizard from Edmonton', g: 'dino', from: 73, to: 66, place: 'USA and Canada', size: 11, dim: 'long', mass: 'About 5 to 6 tonnes', diet: 'Plants', scene: 'plain', facts: [
+    'Some were buried so well that the shape of their skin survived. They’re called dinosaur mummies.',
+    'One fossil shows a soft, fleshy comb on its head, a bit like a rooster’s.',
+    'In 2025, scientists reported that its back feet had hooves.',
+    'One has a tail bone that healed after a bite, probably from T. rex. It got away.',
+    'Its jaws held hundreds of small teeth, packed together to grind tough plants.',
+    'It lived right up to the day the asteroid hit.',
+    'A row of small spikes ran down its tail.',
+    'Bones from thousands of them have been found together, so they may have lived in big herds.'] },
+  { id: 'yutyrannus', name: 'Yutyrannus', say: 'YOO-tie-RAN-us', means: 'Feathered tyrant', g: 'dino', from: 125, to: 122, place: 'China', size: 9, dim: 'long', mass: 'About 1.4 tonnes', diet: 'Meat', scene: 'ice', facts: [
+    'It’s the biggest dinosaur ever found with clear signs of feathers.',
+    'Its feathers were simple strands up to 20 cm long, more like shaggy fur than wings.',
+    'It was an early relative of T. rex, but lived over 50 million years earlier.',
+    'Its home had chilly winters, so the feathers may have kept it warm.',
+    'A wavy, bony crest ran along the top of its snout.',
+    'Three skeletons were described together: one adult and two younger ones.',
+    'It had three fingers on each hand. T. rex had only two.',
+    'Its full name, Yutyrannus huali, means “beautiful feathered tyrant”.'] },
+  { id: 'utahraptor', name: 'Utahraptor', say: 'YOO-tah-RAP-tor', means: 'Utah’s thief', g: 'dino', from: 135, to: 130, place: 'Utah, USA', size: 5.5, dim: 'long', mass: 'About 300 kg', diet: 'Meat', scene: 'fern', facts: [
+    'It’s one of the biggest raptors ever found, many times heavier than Velociraptor.',
+    'The curved claw on each foot was over 20 cm long.',
+    'The raptors in Jurassic Park are closer to its size than to the real Velociraptor’s.',
+    'A 9-tonne block of rock from Utah holds several of them. They may have got stuck in quicksand.',
+    'It’s the state dinosaur of Utah, thanks to a campaign started by a 10-year-old.',
+    'No feathers have been found with it yet, but its close relatives had them, so it probably did too.',
+    'It was stocky with strong legs, so it was probably built for ambush, not long chases.',
+    'It lived more than 50 million years before Velociraptor.'] },
+  { id: 'pachyrhinosaurus', name: 'Pachyrhino\u00adsaurus', say: 'PAK-ee-RINE-oh-SORE-us', means: 'Thick-nosed lizard', g: 'dino', from: 73.5, to: 69, place: 'Canada and Alaska', size: 7, dim: 'long', mass: 'About 3 to 4 tonnes', diet: 'Plants', scene: 'ice', facts: [
+    'Where its cousins had a nose horn, it had a huge, thick lump of bone.',
+    'It may have used that lump for shoving matches with rivals.',
+    'Some lived in Alaska, where winters were dark for months.',
+    'One site in Canada holds thousands of its bones. A herd may have drowned in a flood there.',
+    'Curved horns grew from the top of its frill, and no two animals had quite the same set.',
+    'Babies had a small ridge on the nose. The big lump only grew as they did.',
+    'The lump on one skull dug up in 2024 is 43 cm across.',
+    'It was related to Triceratops and had the same kind of parrot-like beak.'] },
+  { id: 'hatzegopteryx', name: 'Hatzegopteryx', say: 'HAT-seh-GOP-ter-ix', means: 'Wing from Hațeg', g: 'beast', from: 70, to: 66, place: 'Romania', size: 10.5, dim: 'wingspan', vis: 4.6, mass: 'About 200 to 250 kg', diet: 'Animals, maybe small dinosaurs', scene: 'dusk', facts: [
+    'It was probably the top hunter on its island, where no giant meat-eating dinosaurs have been found.',
+    'Its neck was short and very thick, so it could probably tackle bigger prey than its slender cousins.',
+    'Its wings may have been 10 metres or more across.',
+    'The first bones found were mistaken for a meat-eating dinosaur’s.',
+    'The bone in its skull was full of tiny hollows, a bit like polystyrene. That made it strong but light.',
+    'Many dinosaurs on its island were unusually small, which may have made them easier to catch.',
+    'It was a pterosaur, not a dinosaur, and a close relative of Quetzalcoatlus.',
+    'Its full name, Hatzegopteryx thambema, uses a Greek word for a monster or terror.'] },
   { id: 'quetzalcoatlus', name: 'Quetzalcoatlus', say: 'KET-zal-koh-AT-lus', means: 'Feathered serpent god', g: 'beast', from: 68, to: 66, place: 'Texas, USA', size: 10.5, dim: 'wingspan', vis: 4.6, mass: 'About 200 to 250 kg', diet: 'Small animals', scene: 'dusk', facts: [
     'It was as tall as a giraffe, and it could fly.',
     'With wings about 10 metres across, it was as wide as a small aeroplane.',
@@ -542,7 +632,7 @@ const CREATURES = [
     'A baby mammoth called Lyuba was found so well preserved that she still had milk in her belly.'] }
 ];
 // What kind of animal each one was, for the detail page
-const KINDS = { sacabambaspis: 'Jawless fish', sealily: 'Starfish relative', entelognathus: 'Armoured fish', guiyu: 'Early bony fish', livyatan: 'Hunting whale', argentavis: 'Giant bird', thylacosmilus: 'Pouched mammal relative', australopithecus: 'Early human relative', mosasaurus: 'Sea lizard', archelon: 'Sea turtle', elasmosaurus: 'Plesiosaur, a sea reptile', deinosuchus: 'Crocodile relative', quetzalcoatlus: 'Pterosaur, a flying reptile', shonisaurus: 'Ichthyosaur, a sea reptile', basilosaurus: 'Early whale', megalodon: 'Shark', helicoprion: 'Shark-like fish', dunkleosteus: 'Armoured fish', tiktaalik: 'Fish with limb-like fins', eurypterus: 'Sea scorpion', jaekelopterus: 'Sea scorpion', endoceras: 'Shelled squid relative', trilobite: 'Sea arthropod', anomalocaris: 'Early arthropod relative', opabinia: 'Early arthropod relative', hallucigenia: 'Velvet worm relative', tullimonstrum: 'Nobody knows', meganeura: 'Dragonfly-like insect', arthropleura: 'Millipede relative', palaeodictyoptera: 'Insects', haidomyrmex: 'Ant', titanomyrma: 'Ant', pseudopulex: 'Flea-like insect', dimetrodon: 'Early mammal relative', diplocaulus: 'Amphibian-like swimmer', inostrancevia: 'Early mammal relative', lystrosaurus: 'Early mammal relative', tanystropheus: 'Long-necked reptile', titanoboa: 'Snake', gastornis: 'Flightless bird', paraceratherium: 'Hornless rhino relative', megatherium: 'Giant ground sloth', glyptodon: 'Giant armadillo', smilodon: 'Sabre-toothed cat', megaloceros: 'Deer', mammoth: 'Elephant relative' };
+const KINDS = { hatzegopteryx: 'Pterosaur, a flying reptile', sacabambaspis: 'Jawless fish', sealily: 'Starfish relative', entelognathus: 'Armoured fish', guiyu: 'Early bony fish', livyatan: 'Hunting whale', argentavis: 'Giant bird', thylacosmilus: 'Pouched mammal relative', australopithecus: 'Early human relative', mosasaurus: 'Sea lizard', archelon: 'Sea turtle', elasmosaurus: 'Plesiosaur, a sea reptile', deinosuchus: 'Crocodile relative', quetzalcoatlus: 'Pterosaur, a flying reptile', shonisaurus: 'Ichthyosaur, a sea reptile', basilosaurus: 'Early whale', megalodon: 'Shark', helicoprion: 'Shark-like fish', dunkleosteus: 'Armoured fish', tiktaalik: 'Fish with limb-like fins', eurypterus: 'Sea scorpion', jaekelopterus: 'Sea scorpion', endoceras: 'Shelled squid relative', trilobite: 'Sea arthropod', anomalocaris: 'Early arthropod relative', opabinia: 'Early arthropod relative', hallucigenia: 'Velvet worm relative', tullimonstrum: 'Nobody knows', meganeura: 'Dragonfly-like insect', arthropleura: 'Millipede relative', palaeodictyoptera: 'Insects', haidomyrmex: 'Ant', titanomyrma: 'Ant', pseudopulex: 'Flea-like insect', dimetrodon: 'Early mammal relative', diplocaulus: 'Amphibian-like swimmer', inostrancevia: 'Early mammal relative', lystrosaurus: 'Early mammal relative', tanystropheus: 'Long-necked reptile', titanoboa: 'Snake', gastornis: 'Flightless bird', paraceratherium: 'Hornless rhino relative', megatherium: 'Giant ground sloth', glyptodon: 'Giant armadillo', smilodon: 'Sabre-toothed cat', megaloceros: 'Deer', mammoth: 'Elephant relative' };
 const byId = Object.fromEntries(CREATURES.map(c => [c.id, c]));
 
 // Time periods feed. stars = animals we have drawings of, most famous first. also = other well-known ones.
@@ -646,8 +736,8 @@ const AGES = {
     'It ended with huge eruptions as Pangaea began to tear apart.',
     'For about 10 million years almost no coal formed, because there were so few swamp forests.',
     'Its name comes from three layers of rock found in Germany.'] },
-  Jurassic: { weather: 'Warm and damp', map: 'Pangaea splitting apart', plants: 'Conifers, ferns and cycads', end: 'No big disaster', stars: ['stegosaurus', 'brachiosaurus', 'archaeopteryx', 'pseudopulex'],
-    also: [['Allosaurus', 'a top hunter with three big claws on each hand'], ['Diplodocus', 'a plant eater about 26 metres long with a whip-like tail'], ['Dilophosaurus', 'a hunter with two crests, but no neck frill or venom'], ['Pterodactylus', 'the first pterosaur ever described']], facts: [
+  Jurassic: { weather: 'Warm and damp', map: 'Pangaea splitting apart', plants: 'Conifers, ferns and cycads', end: 'No big disaster', stars: ['stegosaurus', 'brachiosaurus', 'allosaurus', 'archaeopteryx', 'pseudopulex'],
+    also: [['Diplodocus', 'a plant eater about 26 metres long with a whip-like tail'], ['Dilophosaurus', 'a hunter with two crests, but no neck frill or venom'], ['Pterodactylus', 'the first pterosaur ever described']], facts: [
     'Most of the stars of Jurassic Park, like T. rex and Velociraptor, are really from the Cretaceous.',
     'The Atlantic Ocean began to open as Pangaea split in two.',
     'Scientists once ground up 150-million-year-old ink from a squid-like animal and drew a picture with it.',
@@ -661,7 +751,7 @@ const AGES = {
     'Much of the oil under the North Sea came from tiny Jurassic sea life.',
     'There were forests much closer to the poles than there are today.'] },
   Cretaceous: { weather: 'Very warm, high seas', map: 'Continents taking shape', plants: 'The first widespread flowers', end: 'The asteroid', stars: ['trex', 'triceratops', 'velociraptor', 'spinosaurus', 'mosasaurus', 'ankylosaurus', 'quetzalcoatlus', 'parasaurolophus'],
-    also: [['Iguanodon', 'a plant eater with a spike for a thumb'], ['Giganotosaurus', 'a South American hunter about as long as T. rex'], ['Pteranodon', 'a crested pterosaur with wings over 6 metres across']], facts: [
+    also: [['Iguanodon', 'a plant eater with a spike for a thumb'], ['Carnotaurus', 'a hunter with two horns and tiny arms'], ['Pteranodon', 'a crested pterosaur with wings over 6 metres across']], facts: [
     'It ended when an asteroid at least 10 km wide hit Mexico.',
     'The White Cliffs of Dover are made from the shells of countless tiny Cretaceous sea creatures.',
     'Flowers spread around the world, along with bees and ants.',

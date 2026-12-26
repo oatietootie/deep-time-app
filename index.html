@@ -34,18 +34,29 @@
     <button data-tab="collection"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Collection</button>
   </nav>
   <div id="sheet" class="over" role="dialog" aria-modal="true" aria-label="Details" hidden></div>
+  <div id="viewer" class="over" role="dialog" aria-modal="true" aria-label="Paleo-art, full screen" hidden></div>
   <div id="play" class="over" role="dialog" aria-modal="true" aria-label="Game" hidden></div>
   <div id="fx" aria-hidden="true"></div>
   <div id="toast" role="status"></div>
 </div>
 <script src="data.js"></script>
 <script src="art.js"></script>
+<script src="paleo.js"></script>
 <script src="fx.js"></script>
 <script src="games.js"></script>
+<script src="more.js"></script>
 <script src="app.js"></script>
 <script>
 // Keep a copy on the phone so the app opens without internet.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Once the app has settled, quietly store the paleo-art too, one picture at a time.
+if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(() => setTimeout(async () => {
+  const kept = await caches.open('paleo-art');
+  for (const p of Object.values(PALEO).flat()) {
+    if (!navigator.onLine) return;
+    try { if (!await kept.match('paleo/' + p.f)) { const r = await fetch('paleo/' + p.f); if (r.ok) await kept.put('paleo/' + p.f, r); } } catch (e) { return; }
+  }
+}, 8000)).catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script>
 </body>
