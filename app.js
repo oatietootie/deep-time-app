@@ -31,7 +31,11 @@ const AGE = 539;
 // The small "when it lived" strip. Left is 539 million years ago, right is today.
 function strip(c) {
   const ps = spans(c), names = ps.length > 2 ? `${ps[0].name} to ${ps[ps.length - 1].name}` : ps.map(p => p.name).join(' and ');
-  return `<div class="when"><p><b>${names}</b>, ${ago(c.from, c.to)}</p><button class="time" aria-label="Timeline. Tap to see the name of each period."><span class="strip">${PERIODS.map(p => `<i class="${ps.includes(p) ? 'in' : ''}" style="flex:${p.from - p.to} 0 0;background:${p.color}"></i>`).join('')}<u style="left:min(${(AGE - c.from) / AGE * 100}%, 100% - 5px);width:${(c.from - c.to) / AGE * 100}%"></u></span></button><div class="ends"><span>539 million years ago</span><span>Today</span></div></div>`;
+  return stripHTML(ps, `<b>${names}</b>, ${ago(c.from, c.to)}`, `<u style="left:min(${(AGE - c.from) / AGE * 100}%, 100% - 5px);width:${(c.from - c.to) / AGE * 100}%"></u>`);
+}
+const ageDates = p => p.to ? ago(p.from, p.to) : `${p.from} million years ago to today`;
+function stripHTML(ps, line, mark = '', cls = '') {
+  return `<div class="when"><p>${line}</p><button class="time" aria-label="Timeline. Tap to see the name of each period."><span class="strip${cls}">${PERIODS.map(p => `<i class="${ps.includes(p) ? 'in' : ''}" style="flex:${p.from - p.to} 0 0;background:${p.color}"></i>`).join('')}${mark}</span></button><div class="ends"><span>539 million years ago</span><span>Today</span></div></div>`;
 }
 
 // Tap the strip to see which period you touched. The arrows reach the ones too thin for a finger.
@@ -39,7 +43,7 @@ function closeEra() { const e = document.querySelector('.era'); if (!e) return; 
 function openEra(when, n) {
   const still = when.querySelector('.era') ? ' still' : ''; closeEra(); const p = PERIODS[n], mid = (AGE - (p.from + p.to) / 2) / AGE * 100, last = PERIODS.length - 1;
   when.querySelectorAll('.strip i')[n].classList.add('sel');
-  when.querySelector('.time').insertAdjacentHTML('beforebegin', `<div class="era${still}" style="--e:${p.color};--x:${mid}%;bottom:calc(100% - ${when.querySelector('.time').offsetTop + 9}px)"><button data-n="${n - 1}" aria-label="Earlier period"${n ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><div role="status"><b>${p.name}</b><span>${p.to ? ago(p.from, p.to) : `${p.from} million years ago to today`}</span><small>${p.note}</small></div><button data-n="${n + 1}" aria-label="Later period"${n < last ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button></div>`);
+  when.querySelector('.time').insertAdjacentHTML('beforebegin', `<div class="era${still}" style="--e:${p.color};--x:${mid}%;bottom:calc(100% - ${when.querySelector('.time').offsetTop + 9}px)"><button data-n="${n - 1}" aria-label="Earlier period"${n ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><div role="status"><b>${p.name}</b><span>${ageDates(p)}</span><small>${p.note}</small></div><button data-n="${n + 1}" aria-label="Later period"${n < last ? '' : ' disabled'}><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button></div>`);
   haptic('light');
 }
 document.addEventListener('click', e => {
@@ -52,58 +56,81 @@ document.addEventListener('click', e => {
   if (open === all[n]) closeEra(); else openEra(when, n);
 });
 
-// Feed ----------------------------------------------------------------------------------------
+// Feeds -----------------------------------------------------------------------------------------
+// Discover holds two feeds side by side: animals and time periods. Swipe sideways to change, up and down to scroll.
 const BONE = '<path d="M7.200 14.500a2.700 2.700 0 1 0-3 3.900 2.700 2.700 0 1 0 4.300 1.900l7.300-7.300a2.700 2.700 0 1 0 3.900-3 2.700 2.700 0 1 0-4.400-1.800Z"/>';
-let filter = 'all', cards = [], decks = {}, benders = [], myths = [];
+let filter = 'all', decks = {}, benders = [], myths = [];
+let ageFilter = 'all', agePool = [], starPool = [], ageFacts = {};
+const FEEDS = { feed: { el: $('feed'), cards: [], at: 0, next: nextCard }, ages: { el: $('ages'), cards: [], at: 0, next: nextAge } };
+let mode = 'feed';
 const key = (c, i) => `${c.id}:${i}`;
+const unseenFirst = c => shuffle(range(c.facts.length)).sort((a, b) => (state.seen[key(c, a)] || 0) - (state.seen[key(c, b)] || 0));
 
 // Deals animals in random order, least-seen first, and picks a fact you haven't had yet.
 function nextAnimal() {
   let deck = decks[filter];
   if (!deck || !deck.length) deck = decks[filter] = shuffle(CREATURES.filter(c => filter === 'all' || c.g === filter)).sort((a, b) => (state.met[a.id] || 0) - (state.met[b.id] || 0));
-  const c = deck.shift(), order = shuffle(range(c.facts.length)).sort((a, b) => (state.seen[key(c, a)] || 0) - (state.seen[key(c, b)] || 0));
-  return { type: 'animal', c, i: state.met[c.id] ? order[0] : 0 };
+  const c = deck.shift();
+  return { type: 'animal', c, i: state.met[c.id] ? unseenFirst(c)[0] : 0 };
 }
 const fromPool = (pool, src) => { if (!pool.length) pool.push(...shuffle(src)); return pool.pop(); };
 function nextCard() {
-  const n = cards.length + 1;
+  const n = FEEDS.feed.cards.length + 1;
   if (n % 15 === 0) return { type: 'pause', g: pickOne(GAMES) };
   if (n % 4 === 0) return filter !== 'all' ? { type: 'quiz', pair: datedPair() } : [{ type: 'bender', b: fromPool(benders, BENDERS) }, { type: 'quiz', pair: datedPair() }, { type: 'myth', m: fromPool(myths, MYTHS) }][(n / 4 - 1) % 3];
   return nextAnimal();
 }
+// The same idea for time periods. Each period works through all its facts before repeating one.
+function nextAge() {
+  const n = FEEDS.ages.cards.length + 1, all = ageFilter === 'all';
+  if (n % 15 === 0) return { type: 'pause', g: pickOne(GAMES) };
+  if (all && n % 8 === 0) { const c = pickOne(CREATURES.filter(x => spans(x).length === 1)), p = spans(c)[0]; return { type: 'when', pet: c, p, picks: [p, ...shuffle(PERIODS.filter(x => x !== p)).slice(0, 2)].sort((a, b) => b.from - a.from) }; }
+  if (n % (all ? 4 : 6) === 0) return { type: 'stars', p: all ? fromPool(starPool, PERIODS) : ageById[ageFilter] };
+  const p = all ? fromPool(agePool, PERIODS) : ageById[ageFilter];
+  if (!ageFacts[p.id] || !ageFacts[p.id].length) { const order = unseenFirst(p); ageFacts[p.id] = p.facts.some((f, i) => state.seen[key(p, i)]) ? order : [0, ...order.filter(i => i)]; }
+  return { type: 'age', c: p, i: ageFacts[p.id].shift(), pet: byId[pickOne(p.stars)] };
+}
 
+const rail = on => `<div class="rail"><button class="save${on ? ' saved' : ''}" aria-pressed="${on}"><svg viewBox="0 0 24 24">${BONE}</svg><span>${on ? 'Saved' : 'Save'}</span></button><button class="more"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>More</button></div>`;
 function animalHTML(d, n) {
-  const { c, i } = d, on = state.saved.includes(key(c, i));
-  return `${sceneSVG(c.id, c.scene, n * 13 + c.id.length)}<div class="info"><div><h2>${c.name}</h2><p class="say">${c.say}</p></div><p class="fact">${c.facts[i]}</p>${strip(c)}</div>
-  <div class="rail"><button class="save${on ? ' saved' : ''}" aria-pressed="${on}"><svg viewBox="0 0 24 24">${BONE}</svg><span>${on ? 'Saved' : 'Save'}</span></button><button class="more"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>More</button></div>`;
+  const { c, i } = d;
+  return `${sceneSVG(c.id, c.scene, n * 13 + c.id.length)}<div class="info"><div><h2>${c.name}</h2><p class="say">${c.say}</p></div><p class="fact">${c.facts[i]}</p>${strip(c)}</div>${rail(state.saved.includes(key(c, i)))}`;
+}
+function ageHTML(d, n) {
+  const { c, i, pet } = d;
+  return `${sceneSVG(pet.id, pet.scene, n * 17 + pet.id.length)}<div class="info"><div><h2 class="age" style="--c:${c.color}">${c.name}</h2><p class="say">${ageDates(c)}</p></div><p class="fact">${c.facts[i]}</p>${stripHTML([c], `Pictured: <b>${pet.name}</b>`, '', ' solo')}</div>${rail(state.saved.includes(key(c, i)))}`;
 }
 const flat = html => `<div class="in">${html}</div>`;
+const faces = (p, max) => `<div class="faces">${p.stars.slice(0, max).map(id => `<button data-id="${id}">${art(id)}${byId[id].name}</button>`).join('')}</div>`;
+const alsoList = (p, max) => `<ul class="also">${p.also.slice(0, max).map(([a, b]) => `<li><b>${a}</b>, ${b}</li>`).join('')}</ul>`;
 function specialHTML(d) {
   if (d.type === 'bender') { const b = d.b, max = Math.max(...b.rows.map(r => r[1])); return flat(`<h2>${b.t}</h2><div class="rows">${b.rows.map(r => `<div><p><span>${r[0]}</span><span>${r[2] || (r[1] < 1 ? `${num(r[1])} years` : `${r[1]} million years`)}</span></p><i style="width:calc(${r[1] / max * 100}% + 22px)"></i></div>`).join('')}</div><p class="note">${b.n}</p>`); }
   if (d.type === 'quiz') return flat(`<h2>Which appeared first?</h2><div class="picks">${d.pair.map(pickCard).join('')}</div><p class="note">&nbsp;</p>`);
   if (d.type === 'myth') return flat(`<h2>${d.m[0]}</h2><div class="tf"><button class="big">True</button><button class="big">False</button></div><p class="note" style="min-height:4.2em">What do you think?</p>`);
+  if (d.type === 'stars') return flat(`<h2>Famous in the ${d.p.name}</h2>${faces(d.p, 4)}${alsoList(d.p, d.p.stars.length > 2 ? 2 : 4)}`);
+  if (d.type === 'when') return flat(`${art(d.pet.id, 'hero')}<h2>${d.pet.name}: which period?</h2><div class="whens">${d.picks.map(p => `<button class="big">${p.name}</button>`).join('')}</div><p class="note" style="min-height:2.8em">Take a guess.</p>`);
   return flat(`${art(d.g.art, 'hero')}<h2>That’s 15 cards</h2><p class="note">A good place to stop. Or give your brain a quick stretch with ${d.g.name}.</p><button class="big">Play ${d.g.name}</button>`);
 }
-const flatColor = d => d.type === 'bender' ? d.b.c : d.type === 'quiz' ? '#34b2c9' : d.type === 'myth' ? '#ffe04a' : d.g.c;
+const flatColor = d => ({ bender: () => d.b.c, quiz: () => '#34b2c9', myth: () => '#ffe04a', stars: () => d.p.color, when: () => '#fd9a52', pause: () => d.g.c })[d.type]();
 
-function fill(el) {
+function fill(F, el) {
   if (el.dataset.full) return; el.dataset.full = 1;
-  const n = +el.dataset.n, d = cards[n];
-  if (d.type === 'animal') {
-    el.innerHTML = animalHTML(d, n);
+  const n = +el.dataset.n, d = F.cards[n];
+  if (d.type === 'animal' || d.type === 'age') {
+    el.innerHTML = d.type === 'age' ? ageHTML(d, n) : animalHTML(d, n);
     el.querySelector('.save').onclick = () => toggleSave(el, d);
-    el.querySelector('.more').onclick = () => openSheet(d.c.id);
+    el.querySelector('.more').onclick = () => openAny(d.c.id);
     return;
   }
   el.classList.add('flat'); el.style.setProperty('--c', flatColor(d)); el.innerHTML = specialHTML(d);
-  if (d.type === 'quiz') {
-    const done = i => { revealPicks(el, d.pair); const first = d.pair[0].from > d.pair[1].from ? 0 : 1, gap = Math.abs(d.pair[0].from - d.pair[1].from); el.querySelector('.note').textContent = `${i === first ? 'Yes!' : 'Not this time.'} ${d.pair[first].name} came about ${Math.round(gap)} million years earlier.`; };
-    if (d.a != null) done(d.a); $$(el, '.pick').forEach((p, i) => p.onclick = () => { if (d.a != null) return; d.a = i; const ok = i === (d.pair[0].from > d.pair[1].from ? 0 : 1); haptic(ok ? 'success' : 'error'); done(i); });
-  }
-  if (d.type === 'myth') {
-    const bs = $$(el, '.big'), done = i => { bs[d.m[1] ? 0 : 1].classList.add('yes'); if ((i === 0) !== d.m[1]) bs[i].classList.add('no'); el.querySelector('.note').textContent = `${d.m[1] ? 'True.' : 'False.'} ${d.m[2]}`; };
-    if (d.a != null) done(d.a); bs.forEach((b, i) => b.onclick = () => { if (d.a != null) return; d.a = i; haptic((i === 0) === d.m[1] ? 'success' : 'error'); done(i); });
-  }
+  // One tap answers a question card; scrolling away and back keeps the answer.
+  const ask = (buttons, right, done) => { if (d.a != null) done(d.a); buttons.forEach((b, i) => b.onclick = () => { if (d.a != null) return; d.a = i; haptic(i === right ? 'success' : 'error'); done(i); }); };
+  const mark = (bs, right, i) => { bs[right].classList.add('yes'); if (i !== right) bs[i].classList.add('no'); };
+  const say = t => { el.querySelector('.note').textContent = t; };
+  if (d.type === 'quiz') { const first = d.pair[0].from > d.pair[1].from ? 0 : 1, gap = Math.abs(d.pair[0].from - d.pair[1].from); ask($$(el, '.pick'), first, i => { revealPicks(el, d.pair); say(`${i === first ? 'Yes!' : 'Not this time.'} ${d.pair[first].name} came about ${Math.round(gap)} million years earlier.`); }); }
+  if (d.type === 'myth') { const bs = $$(el, '.big'), right = d.m[1] ? 0 : 1; ask(bs, right, i => { mark(bs, right, i); say(`${d.m[1] ? 'True.' : 'False.'} ${d.m[2]}`); }); }
+  if (d.type === 'when') { const bs = $$(el, '.big'), right = d.picks.indexOf(d.p); ask(bs, right, i => { mark(bs, right, i); say(`${i === right ? 'Yes!' : `It was the ${d.p.name}.`} Known from ${ago(d.pet.from, d.pet.to)}.`); }); }
+  if (d.type === 'stars') $$(el, '[data-id]').forEach(b => b.onclick = () => openSheet(b.dataset.id));
   if (d.type === 'pause') el.querySelector('.big').onclick = () => openGame(d.g.id);
 }
 function toggleSave(el, d, only) {
@@ -112,46 +139,82 @@ function toggleSave(el, d, only) {
   const b = el.querySelector('.save'), on = at < 0; b.classList.toggle('saved', on); b.setAttribute('aria-pressed', on); b.lastChild.textContent = on ? 'Saved' : 'Save';
 }
 
-let current = 0;
-function addCards(n) { for (let i = 0; i < n; i++) { cards.push(nextCard()); const s = document.createElement('article'); s.className = 'card'; s.dataset.n = cards.length - 1; $('feed').append(s); } }
+function addCards(F, n) { for (let i = 0; i < n; i++) { F.cards.push(F.next()); const s = document.createElement('article'); s.className = 'card'; s.dataset.n = F.cards.length - 1; F.el.append(s); } }
 // Only the cards near you hold artwork, so the feed can run for ever without slowing down.
-function settle() {
-  const f = $('feed'), n = Math.round(f.scrollTop / Math.max(1, f.clientHeight)); if (cards.length - n < 6) addCards(8);
-  [...f.children].forEach((el, i) => { if (Math.abs(i - n) <= 2) fill(el); else if (el.dataset.full) { el.innerHTML = ''; delete el.dataset.full; } el.classList.toggle('on', i === n); });
-  if (n !== current || !cards[n].counted) { if (n !== current) closeEra(); current = n; count(cards[n]); }
+function settle(F) {
+  if ($('discover').hidden) return;
+  const f = F.el, live = F === FEEDS[mode], n = Math.round(f.scrollTop / Math.max(1, f.clientHeight)); if (F.cards.length - n < 6) addCards(F, 8);
+  [...f.children].forEach((el, i) => { if (Math.abs(i - n) <= 2) fill(F, el); else if (el.dataset.full) { el.innerHTML = ''; delete el.dataset.full; } el.classList.toggle('on', live && i === n); });
+  if (n !== F.at) { closeEra(); F.at = n; }
+  if (live) count(F.cards[n]);
 }
-function count(d) { if (d.counted || $('feed').hidden) return; d.counted = 1; if (d.type !== 'animal') return; const isNew = !state.met[d.c.id]; state.met[d.c.id] = (state.met[d.c.id] || 0) + 1; const k = key(d.c, d.i); state.seen[k] = (state.seen[k] || 0) + 1; save(); const met = CREATURES.filter(c => state.met[c.id]).length; if (isNew && (met === 1 || met % 10 === 0)) toast(met === 1 ? 'First animal in your collection' : `You’ve now met ${met} animals`); }
-function resetFeed() { cards = []; current = 0; $('feed').innerHTML = ''; $('feed').scrollTop = 0; addCards(8); settle(); }
-let ticking = false;
-$('feed').addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; settle(); }); } }, { passive: true });
-addEventListener('resize', () => { $('feed').scrollTop = current * $('feed').clientHeight; settle(); });
-// Double tap to save, like you'd expect
-let lastTap = 0;
-$('feed').addEventListener('click', e => {
-  const el = e.target.closest('.card'), now = Date.now(); if (!el || e.target.closest('button, .era')) return;
-  const d = cards[+el.dataset.n];
-  if (now - lastTap < 320 && d.type === 'animal') { toggleSave(el, d, true); const r = el.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', `<svg class="pop" viewBox="0 0 24 24" style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px">${BONE}</svg>`); const p = el.lastChild; setTimeout(() => p.remove(), 800); lastTap = 0; } else lastTap = now;
+function count(d) {
+  if (d.counted) return; d.counted = 1; if (d.type !== 'animal' && d.type !== 'age') return;
+  const k = key(d.c, d.i); state.seen[k] = (state.seen[k] || 0) + 1; save(); if (d.type === 'age') return;
+  const isNew = !state.met[d.c.id]; state.met[d.c.id] = (state.met[d.c.id] || 0) + 1;
+  const met = CREATURES.filter(c => state.met[c.id]).length; if (isNew && (met === 1 || met % 10 === 0)) toast(met === 1 ? 'First animal in your collection' : `You’ve now met ${met} animals`);
+}
+function resetFeed(F) { F.cards = []; F.at = 0; F.el.innerHTML = ''; F.el.scrollTop = 0; if (F === FEEDS.ages) ageFacts = {}; addCards(F, 8); settle(F); }
+// Puts both feeds back where they were after the screen turns or a tab was hidden.
+function restore() { if ($('discover').hidden) return; const m = mode; $('discover').scrollLeft = m === 'ages' ? $('discover').clientWidth : 0; Object.values(FEEDS).forEach(F => { F.el.scrollTop = F.at * F.el.clientHeight; settle(F); }); }
+function setMode(m) { if (m === mode) return; mode = m; closeEra(); renderTop(); Object.values(FEEDS).forEach(settle); }
+const goMode = m => $('discover').scrollTo({ left: m === 'ages' ? $('discover').clientWidth : 0, behavior: 'smooth' });
+
+const onScroll = (el, fn) => { let ticking = false; el.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; fn(); }); } }, { passive: true }); };
+onScroll($('discover'), () => { const w = $('discover').clientWidth; if (w) setMode($('discover').scrollLeft > w / 2 ? 'ages' : 'feed'); });
+addEventListener('resize', restore);
+Object.values(FEEDS).forEach(F => {
+  onScroll(F.el, () => settle(F));
+  // Double tap to save, like you'd expect
+  let lastTap = 0;
+  F.el.addEventListener('click', e => {
+    const el = e.target.closest('.card'), now = Date.now(); if (!el || e.target.closest('button, .era')) return;
+    const d = F.cards[+el.dataset.n];
+    if (now - lastTap < 320 && (d.type === 'animal' || d.type === 'age')) { toggleSave(el, d, true); const r = el.getBoundingClientRect(); el.insertAdjacentHTML('beforeend', `<svg class="pop" viewBox="0 0 24 24" style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px">${BONE}</svg>`); const p = el.lastChild; setTimeout(() => p.remove(), 800); lastTap = 0; } else lastTap = now;
+  });
 });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { const x = !$('play').hidden ? $('play') : !$('sheet').hidden ? $('sheet') : null; if (x) x.querySelector('.x').click(); return; }
-  if ($('feed').hidden || !$('sheet').hidden || !$('play').hidden) return;
-  const step = { ArrowDown: 1, ArrowUp: -1, PageDown: 1, PageUp: -1 }[e.key]; if (step) { e.preventDefault(); $('feed').scrollTo({ top: Math.max(0, current + step) * $('feed').clientHeight, behavior: 'smooth' }); }
+  if ($('discover').hidden || !$('sheet').hidden || !$('play').hidden) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); return goMode(e.key === 'ArrowRight' ? 'ages' : 'feed'); }
+  const step = { ArrowDown: 1, ArrowUp: -1, PageDown: 1, PageUp: -1 }[e.key], F = FEEDS[mode]; if (step) { e.preventDefault(); F.el.scrollTo({ top: Math.max(0, F.at + step) * F.el.clientHeight, behavior: 'smooth' }); }
 });
 
-function renderFilters() {
-  $('filters').innerHTML = Object.entries({ all: 'All', dino: 'Dinosaurs', sea: 'Sea', bug: 'Bugs', beast: 'Beasts' }).map(([k, v]) => `<button data-f="${k}" aria-pressed="${k === filter}">${v}</button>`).join('');
-  $$($('filters'), 'button').forEach(b => b.onclick = () => { if (filter === b.dataset.f) return; filter = b.dataset.f; renderFilters(); resetFeed(); });
+// The bar at the top: which feed you're in, and what to see in it.
+function renderTop() {
+  const ages = mode === 'ages', now = ages ? ageFilter : filter;
+  $$($('modes'), 'button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.m === mode); b.onclick = () => goMode(b.dataset.m); });
+  $('feed').inert = ages; $('ages').inert = !ages;
+  const list = ages ? [['all', 'All'], ...PERIODS.map(p => [p.id, p.name])] : Object.entries({ all: 'All', dino: 'Dinosaurs', sea: 'Sea', bug: 'Bugs', beast: 'Beasts' });
+  $('filters').innerHTML = list.map(([k, v]) => `<button data-f="${k}" aria-pressed="${k === now}">${v}</button>`).join('');
+  $$($('filters'), 'button').forEach(b => b.onclick = () => {
+    if ((ages ? ageFilter : filter) === b.dataset.f) return;
+    if (ages) ageFilter = b.dataset.f; else filter = b.dataset.f;
+    $$($('filters'), 'button').forEach(x => x.setAttribute('aria-pressed', x === b)); resetFeed(FEEDS[mode]);
+  });
+  const on = $('filters').querySelector('[aria-pressed=true]'); $('filters').scrollLeft = on.offsetLeft - $('filters').clientWidth / 2 + on.offsetWidth / 2;
 }
 
 // Detail sheet ------------------------------------------------------------------------------
 const HUMAN = 'M50 0a11 11 0 1 1 0 22a11 11 0 1 1 0-22ZM36 26H64Q74 27 75 38L79 84Q79 90 74 90T68 85L64 52V108L66 190Q66 200 58 200T50 192V118L50 192Q50 200 42 200T34 190L36 108V52L32 85Q31 90 26 90T21 84L25 38Q26 27 36 26Z';
 const HAND = 'M26 198V150Q8 128 4 104Q2 94 10 93T22 104L32 118V34Q32 24 40 24T48 34V92L50 12Q50 2 58 2T66 12L68 92L74 20Q75 11 83 12T90 22L88 98L98 48Q100 40 107 42T112 52L104 126Q100 146 90 156V198Z';
-function openSheet(id) {
+const openAny = id => ageById[id] ? openAge(id) : openSheet(id);
+function closeSheet() { $('sheet').hidden = true; $('sheet').innerHTML = ''; if (!$('collection').hidden) renderCollection(); }
+const sheetX = '<button class="x" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button>';
+function openAge(id, top = 0) {
+  const p = ageById[id], box = $('sheet'); box.style.setProperty('--c', p.color); box.hidden = false;
+  box.innerHTML = `<div class="head">${sheetX}<div style="padding-right:52px"><h1>${p.name}</h1><p>${ageDates(p)}</p></div>${art(p.stars[0])}</div>
+  <div class="body">${stripHTML([p], p.note, '', ' solo')}<dl class="stats">${[['Lasted', `${Math.round((p.from - p.to) * 10) / 10} million years${p.to ? '' : ' so far'}`], ['Weather', p.weather], ['The map', p.map], ['Plants', p.plants], ['Ended with', p.end]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+  <section><h2>Most famous animals</h2>${faces(p)}${alsoList(p)}</section><section><h2>Good to know</h2><ul class="facts">${p.facts.map(f => `<li>${f}</li>`).join('')}</ul></section></div>`;
+  box.scrollTop = top; box.querySelector('.x').onclick = closeSheet;
+  $$(box, '.faces button').forEach(b => b.onclick = () => { const at = box.scrollTop; openSheet(b.dataset.id, () => openAge(id, at)); });
+}
+function openSheet(id, back) {
   const c = byId[id], p = periodOf(c), box = $('sheet'); box.style.setProperty('--c', p.color); box.hidden = false; box.scrollTop = 0;
-  box.innerHTML = `<div class="head"><button class="x" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button><div style="padding-right:52px"><h1>${c.name}</h1><p>${c.say}</p></div>${art(c.id)}</div>
+  box.innerHTML = `<div class="head">${sheetX}<div style="padding-right:52px"><h1>${c.name}</h1><p>${c.say}</p></div>${art(c.id)}</div>
   <div class="body">${strip(c)}<dl class="stats">${[['Name means', c.means], ['Size', `${metres(c.size)} ${c.dim}`], ['Weight', c.mass], ['Ate', c.diet], ['Found in', c.place], ['Kind', KINDS[c.id] || 'Dinosaur']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
   <section><h2>Next to you</h2><div class="scale"></div></section><section><h2>Good to know</h2><ul class="facts">${c.facts.map(f => `<li>${f}</li>`).join('')}</ul></section></div>`;
-  box.querySelector('.x').onclick = () => { box.hidden = true; box.innerHTML = ''; if (!$('collection').hidden) renderCollection(); };
+  box.querySelector('.x').onclick = back || closeSheet;
   const hero = box.querySelector('.head .art'), bb = hero.getBBox(); hero.setAttribute('viewBox', `-6 ${bb.y - 4} 412 ${bb.height + 8}`);
   const w = c.vis || c.size, h = w * bb.height / bb.width, tiny = Math.max(w, h) < .7;
   const rh = tiny ? .18 : 1.7, rw = rh * (tiny ? .58 : .5), gap = Math.max(w, rw) * .08, W = w + rw + gap, H = Math.max(h, rh) * 1.02;
@@ -175,21 +238,21 @@ function renderGames() {
 
 // Collection -------------------------------------------------------------------------------------
 function renderCollection() {
-  const met = CREATURES.filter(c => state.met[c.id]).length, saved = state.saved.map(k => { const [id, i] = k.split(':'); return byId[id] && byId[id].facts[i] ? { c: byId[id], f: byId[id].facts[i] } : null; }).filter(Boolean);
+  const met = CREATURES.filter(c => state.met[c.id]).length, saved = state.saved.map(k => { const [id, i] = k.split(':'); const c = byId[id] || ageById[id]; return c && c.facts[i] ? { c, f: c.facts[i] } : null; }).filter(Boolean);
   $('collection').innerHTML = `<h1>Collection</h1><p class="lead">You’ve met ${met} of ${CREATURES.length} animals.</p><div class="meter"><i style="width:${met / CREATURES.length * 100}%"></i></div>
-  <h2>Saved facts</h2>${saved.length ? `<div class="savedlist">${saved.map(s => `<button data-id="${s.c.id}">${art(s.c.id)}<span><b>${s.c.name}</b>${s.f}</span></button>`).join('')}</div>` : '<p class="empty">Double-tap a card in the feed, or tap the bone, to keep a fact here.</p>'}
+  <h2>Saved facts</h2>${saved.length ? `<div class="savedlist">${saved.map(s => `<button data-id="${s.c.id}">${art(s.c.stars ? s.c.stars[0] : s.c.id)}<span><b>${s.c.name}</b>${s.f}</span></button>`).join('')}</div>` : '<p class="empty">Double-tap a card in the feed, or tap the bone, to keep a fact here.</p>'}
   ${Object.entries(GROUPS).map(([g, name]) => `<h2>${name}</h2><div class="grid zoo">${CREATURES.filter(c => c.g === g).sort((a, b) => b.from - a.from).map(c => state.met[c.id] ? `<button class="met" data-id="${c.id}" style="--c:${periodOf(c).color}">${art(c.id)}${c.name}</button>` : `<button data-id="" aria-label="Not met yet">${art(c.id, 'sil')}<span style="color:var(--dim)">Not met yet</span></button>`).join('')}</div>`).join('')}`;
-  $$($('collection'), '[data-id]').forEach(b => b.onclick = () => b.dataset.id ? openSheet(b.dataset.id) : toast('Keep scrolling to find this one'));
+  $$($('collection'), '[data-id]').forEach(b => b.onclick = () => b.dataset.id ? openAny(b.dataset.id) : toast('Keep scrolling to find this one'));
 }
 
 // Tabs ----------------------------------------------------------------------------------------------
 function show(tab) {
-  ['feed', 'games', 'collection'].forEach(t => { $(t).hidden = t !== tab; });
-  $('filters').hidden = tab !== 'feed';
+  Object.entries({ discover: 'feed', games: 'games', collection: 'collection' }).forEach(([el, t]) => { $(el).hidden = t !== tab; });
+  $('top').hidden = tab !== 'feed';
   $$($('tabs'), 'button').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   if (tab === 'games') renderGames(); if (tab === 'collection') renderCollection();
-  if (tab === 'feed') { $('feed').scrollTop = current * $('feed').clientHeight; settle(); }
+  if (tab === 'feed') restore();
 }
-$$($('tabs'), 'button').forEach(b => b.onclick = () => { if (b.dataset.tab === 'feed' && !$('feed').hidden) return resetFeed(); show(b.dataset.tab); });
+$$($('tabs'), 'button').forEach(b => b.onclick = () => { if (b.dataset.tab === 'feed' && !$('discover').hidden) return resetFeed(FEEDS[mode]); show(b.dataset.tab); });
 
-renderFilters(); resetFeed();
+renderTop(); Object.values(FEEDS).forEach(resetFeed);
